@@ -31,9 +31,9 @@ function edgePoint(r, dx, dy) {
   return [cx + dx * s, cy + dy * s];
 }
 const f1 = n => n.toFixed(1);
-// Neighbours share an edge, so a straight line between them would be a few pixels long and hidden in the gap.
+// Neighbors share an edge, so a straight line between them would be a few pixels long and hidden in the gap.
 // Draw those as an arch that rises out of one block and lands in the other, over the edge they share.
-function neighbourPath(a, b) {
+function neighborPath(a, b) {
   const gx = Math.max(b.x - (a.x + a.w), a.x - (b.x + b.w)), gy = Math.max(b.y - (a.y + a.h), a.y - (b.y + b.h));
   if (gx > 24 || gy > 24) return null;
   const h = 40;
@@ -48,7 +48,7 @@ function neighbourPath(a, b) {
   return `M${f1(x)},${f1(py)} C${f1(x + h)},${f1(py)} ${f1(x + h)},${f1(qy)} ${f1(x)},${f1(qy)}`;
 }
 function path(a, b) {
-  const near = neighbourPath(a, b);
+  const near = neighborPath(a, b);
   if (near) return near;
   const dx = (b.x + b.w / 2) - (a.x + a.w / 2), dy = (b.y + b.h / 2) - (a.y + a.h / 2);
   const p = edgePoint(a, dx, dy), q = edgePoint(b, -dx, -dy), len = Math.hypot(dx, dy) || 1, k = Math.min(36, len * 0.22);

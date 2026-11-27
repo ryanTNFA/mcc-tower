@@ -125,7 +125,7 @@
       "Every project must carry a randomized or quasi-experimental impact evaluation.", "Illustrative"),
     b("errwaive", "ERR waived for strategic projects", "exception route", "evid", 0, [-1,2,-1,3,-1,1,2,2], -3, 2, 0, 0,
       { spd: 1, strains: [st("err", 2, "the exception becomes the route"), st("eval", 0.5, "less to evaluate against")] },
-      "Projects labelled strategic skip the returns test.", "Illustrative"),
+      "Projects labeled strategic skip the returns test.", "Illustrative"),
     // ---- scope ----
     b("sector", "Sector mandates", "health, education, climate, gender", "scope", 0, [3,-2,-1,0,0,0,0,0], -2, 0, 0, 2,
       { strains: [st("diag", 2, "the answer is fixed before the question"), st("own", 1, "partner priorities come second")] },
@@ -135,7 +135,7 @@
       "Broader environmental and social review requirements.", "Illustrative"),
     b("brand", "Branding and visibility rules", "credit for the US", "scope", 0, [0,2,1,2,2,-1,0,0], 0, 0, 0, 1,
       { strains: [st("own", 0.5, "the program reads as the donor's")] },
-      "Requirements to brand projects and publicise the US role.", "Illustrative"),
+      "Requirements to brand projects and publicize the US role.", "Illustrative"),
     // ---- structure ----
     b("merge", "Merger into DFC", "one agency", "struct", 0, [-2,1,2,1,-1,-2,2,-1], -3, 0, 0, 0,
       { strains: [st("grants", 2, "grant money gets scored against returns"), st("diag", 2, "selection follows private demand"), st("sel", 1.5, "DFC works in every developing country"), st("board", 2, "one board, one mission"), st("stat", 1, "the 2003 bargain is reopened")] },
@@ -233,7 +233,46 @@
     // and grants in one house. Power brokers +2: bigger, more flexible deals.
     b("newagency", "Part of a new development agency", "JICA or AFD model", "arch", 0, [1,-1,1,-1,-1,2,2,2], -1, 2, 1, 3,
       { spd: -1, cap: 3, strains: [st("board", 2, "MCC's own board is gone"), st("stat", 1.5, "the 2003 Act is replaced"), st("sel", 1, "the scorecard becomes one window among several"), st("lean", 1, "it is part of a large agency")] },
-      "MCC folded, with DFC, USADF, USTDA and State's development functions, into one entity offering grants, compacts, loans and guarantees under a cabinet-level head.", "Proposed (CGD, 2026)")
+      "MCC folded, with DFC, USADF, USTDA and State's development functions, into one entity offering grants, compacts, loans and guarantees under a cabinet-level head.", "Proposed (CGD, 2026)"),
+
+    // ---- TNFA's Getting to Growth proposals (The New Foreign Assistance, 2026) ----
+    // Scored by the same rules as every other block, including what each one leans on. Audience reasons in AUD order.
+
+    // Threshold programs at scale as the on-ramp to a compact, read under existing authority to reach near-misses.
+    // Dem +2: more reformers in play, diagnosis first. GOP +1: reform before money, but more programs. OMB +1: small
+    // tickets (about $35M each), but many of them. State +2: more countries to work with, near-misses included.
+    // Approp +1: cheap reach, though they have rescinded MCC money. Partners +3: a visible path in. US business +1:
+    // prepared projects for later compacts. Power brokers +1: modest money with reform asks attached.
+    b("onramp", "Threshold on-ramp at scale", "diagnose and prepare first", "struct", 0, [2,1,1,2,1,3,1,1], 2, 2, 1, 2,
+      { needs: ["thr", "diag"], nwhy: { thr: "it scales the existing threshold authority", diag: "the on-ramp is where the constraints analysis gets done" },
+        strains: [st("lean", 1, "dozens more small programs for a small staff"), st("sel", 0.5, "near-misses get money before they pass")] },
+      "Many more threshold programs, including for countries one indicator short, doing the diagnosis, reform groundwork and project preparation before the compact clock starts.", "Proposed (TNFA, 2026)"),
+
+    // A fast facility that clears specific bottlenecks on deals DFC or private investors would otherwise finance.
+    // Dem 0: deal-driven, though aimed at growth. GOP +2: speed and deals. OMB +1: small and quick, but new authority.
+    // State +3: a tool for live deals. Approp +1: visible deals, new authority to write. Partners +2: fast money on their
+    // projects. US business +3: clears what blocks their investments. Power brokers +2: deals they care about.
+    b("txfac", "Agile transaction facility", "$15-40M in 6-9 months", "state", 0, [0,2,1,3,1,2,3,2], 0, 2, 1, 2,
+      { spd: 2, strains: [st("diag", 0.5, "a deal's bottleneck is not always the economy's binding constraint"), st("lean", 0.5, "a deal team inside a small agency")] },
+      "A new facility, needing legislation, that funds the one reform or piece of infrastructure holding up a deal DFC or private investors would then finance.", "Proposed (TNFA, 2026)"),
+
+    // Compacts for countries that fail on a single hurdle but can pay, with a 30-50% cash match held in escrow.
+    // Dem -1: reaches countries that fail on freedom or corruption. GOP +2: the partner pays a large share. OMB +3: more
+    // reach per US dollar. State +3: keeps partners such as Jordan or Thailand in play. Approp +2: a smaller taxpayer
+    // share. Partners +1: they pay, but they get in. US business +1, power brokers +1: bigger projects, more scrutiny.
+    b("coinv", "Co-invested compacts", "30-50% partner match in escrow", "cond", 0, [-1,2,3,3,2,1,1,1], 1, 1, 2, 2,
+      { needs: ["err", "fid"], nwhy: { err: "a match only helps if the project still passes the returns test", fid: "the escrowed match moves through the fiscal agent" },
+        strains: [st("sel", 1, "countries that fail a hurdle get a compact"), st("inc", 0.5, "a paid route around the scorecard")] },
+      "Compacts for countries that miss the scorecard on one condition but have fiscal room, with the partner putting 30 to 50 percent in cash into escrow.", "Proposed (TNFA, 2026)"),
+
+    // Constraints analysis behind every State country strategy, under a new Economic Growth and Development Act.
+    // Dem +1: evidence before money. GOP +1: discipline on spending. OMB +2: a test before money moves. State 0: a
+    // new requirement on every strategy, but a basis for them. Approp +1: a reason behind each request. Partners +1:
+    // joint diagnoses. US business +1: aimed at what holds investment back. Power brokers -1: favored projects face a test.
+    b("egda", "Growth diagnostics across government", "a growth law for State", "evid", 0, [1,1,2,0,1,1,1,-1], 3, 1, 1, 1,
+      { needs: ["diag"], nwhy: { diag: "it carries MCC's method to State" },
+        strains: [st("lean", 0.5, "MCC economists are asked to help other agencies")] },
+      "A new Economic Growth and Development Act that puts a constraints analysis behind every State country strategy and gives private investors one interagency front door.", "Proposed (TNFA, 2026)")
   ];
   var PRESETS = [
     { id: "built", g: "serious", n: "As built", add: [], drop: [], quip: "The tower as it stands." },
@@ -247,6 +286,10 @@
     { id: "cgd5", g: "cgd", n: "Option 5: one development agency", add: ["newagency", "loans", "income", "absorb", "growthp"], drop: [], quip: "Every tool under one roof. The roof is new." },
     { id: "cgd5s", g: "cgd", n: "Option 5, smaller: merge with DFC", add: ["merge", "loans", "income"], drop: [], quip: "CGD's less ambitious route to one agency." },
     { id: "cgd1", g: "cgd", n: "Option 1: State's aid chief on the board", add: ["depsec"], drop: [], quip: "Aid stays at State. MCC gets a senior State voice at the table." },
+    // TNFA's own package, scored by the same rules. income and third are also in CGD's and CSIS's proposals; staff stands
+    // for TNFA's ask to put more money through MCC now, since a scaled on-ramp needs people to run it.
+    { id: "tnfa", g: "tnfa", n: "TNFA: Getting to Growth", add: ["onramp", "txfac", "coinv", "egda", "income", "third", "staff"], drop: [], src: ["tnfa"],
+      quip: "Diagnose first, scale the on-ramp, let partners co-invest, and staff up to carry it." },
     { id: "bagel", g: "fun", n: "Everything bagel", add: "ALL", drop: [], skip: ["merge", "newagency", "bureau", "noclock", "disc"], quip: "Everyone got their topping. Nobody can taste the bagel." },
     { id: "tree", g: "fun", n: "Christmas tree", add: ["earmark", "sector", "safeg", "brand", "buyam", "local", "rct", "bonus", "cofin"], drop: [], quip: "Every office hung an ornament. The branches are starting to bend." },
     { id: "checkbook", g: "fun", n: "Ambassador's checkbook", add: ["waiver", "disc", "polproj", "errwaive", "unrel", "dip", "third", "noclock"], drop: [], quip: "Any country, any project, any time. Just ask the front office." },
@@ -279,8 +322,39 @@
     rescis: [st("clock", 1, "the term holds when the money holds")],
     growthp: [st("reg", 1, "more money for corridors and power pools")],
     depsec: [st("stat", 0.5, "a senior champion inside the department")],
-    mdbco: [st("err", 0.5, "a second appraisal from the bank")]
+    mdbco: [st("err", 0.5, "a second appraisal from the bank")],
+    onramp: [st("diag", 1, "the diagnosis is done before the compact clock starts"), st("clock", 0.5, "preparation no longer eats the compact term"), st("inc", 0.5, "more countries see a path to a compact")],
+    txfac: [st("dfc", 1, "it clears the bottleneck so DFC can finance"), st("priv", 1, "investors see a faster path")],
+    coinv: [st("own", 1, "a partner paying a large share owns the result")],
+    egda: [st("diag", 0.5, "more analysts and shared data across agencies"), st("dfc", 0.5, "DFC deals start from a shared diagnosis")]
   };
+  // Published sources. A block or preset lists the ones it rests on; blocks tagged Illustrative or My read have none.
+  var SOURCES = {
+    cgd5: { n: "Landers, Estes, McGuire and Collinson, \"Defining the Post-USAID Era: Five Options for What Comes Next,\" CGD (2026)", url: "https://www.cgdev.org/publication/defining-post-usaid-era-five-options-what-comes-next" },
+    rw15: { n: "Rose and Wiebe, \"Overview of the Millennium Challenge Corporation,\" CGD (2015)", url: "https://www.cgdev.org/publication/ft/overview-millennium-challenge-corporation" },
+    rw10: { n: "Rose and Wiebe, \"Defining the Next Ten Years for the Millennium Challenge Corporation,\" CGD (2015)", url: "https://www.cgdev.org/publication/defining-next-ten-years-millennium-challenge-corporation" },
+    bird: { n: "Birdsall, \"MCC Lessons Learned After a Decade and Outlook for the Future,\" CGD (2015)", url: "https://www.cgdev.org/publication/mcc-lessons-learned-after-decade-and-outlook-future" },
+    jz: { n: "Johnson and Zajonc, \"Can Foreign Aid Create an Incentive for Good Governance?\" (2006)", url: "https://dash.harvard.edu/server/api/core/bitstreams/4a39e54d-d9bc-4910-99bc-6850e952c45c/content" },
+    oig: { n: "USAID Office of Inspector General, study of the MCC incentive effect (2014)", url: "https://oig.usaid.gov/sites/default/files/2018-06/m-000-14-005-s_0.pdf" },
+    pd: { n: "Parks and Davis, \"Where has the Millennium Challenge Corporation succeeded and failed to incentivize reform, and why?\" Brookings", url: "https://www.brookings.edu/articles/where-has-the-millennium-challenge-corporation-succeeded-and-failed-to-incentivize-reform-and-why/" },
+    csis: { n: "Runde, Crespin and Mazzarella, \"Preserve the Dealmaking Capability of the Millennium Challenge Corporation,\" CSIS (2025)", url: "https://www.csis.org/analysis/preserve-dealmaking-capability-millennium-challenge-corporation" },
+    ac: { n: "Hruby, \"The Millennium Challenge Corporation could prove essential in the race for critical minerals,\" Atlantic Council (2025)", url: "https://www.atlanticcouncil.org/in-depth-research-reports/issue-brief/the-millennium-challenge-corporation-could-prove-essential-in-the-race-for-critical-minerals-reform-it-dont-shut-it-down/" },
+    lee: { n: "Lee, \"Don't merge DFC and MCC. Here's a better idea,\" CGD (2025)", url: "https://www.cgdev.org/blog/dont-merge-dfc-and-mcc-heres-better-idea" },
+    tnfa: { n: "The New Foreign Assistance, Getting to Growth (2026)", url: "https://thenewforeignassistance.org/" }
+  };
+  var BLOCK_SRC = {
+    sel: ["rw15", "bird"], own: ["rw15"], diag: ["rw15"], err: ["rw15", "rw10"], clock: ["rw15"], eval: ["rw15"], grants: ["rw15"],
+    inc: ["jz", "oig", "pd"], reg: ["rw10"], stat: ["rw15"],
+    priv: ["csis"], dip: ["csis"], dfc: ["csis"], min: ["ac"], usroi: ["csis"], bonus: ["ac"], waiver: ["csis"], disc: ["ac"], offtake: ["ac"],
+    income: ["cgd5"], merge: ["cgd5", "lee"], cboard: ["lee"], loans: ["cgd5"], third: ["csis", "ac", "cgd5"],
+    impact: ["cgd5"], absorb: ["cgd5"], rescis: ["cgd5"], growthp: ["cgd5"], depsec: ["cgd5"], mdbco: ["cgd5"], newagency: ["cgd5"],
+    onramp: ["tnfa"], txfac: ["tnfa"], coinv: ["tnfa"], egda: ["tnfa"]
+  };
+  BLOCKS.forEach(function (x) { x.src = BLOCK_SRC[x.id] || []; });
+  PRESETS.forEach(function (p) {
+    if (p.src) return;
+    p.src = p.g === "cgd" ? ["cgd5"] : p.id === "statecraft" ? ["csis", "ac"] : [];
+  });
   BLOCKS.forEach(function (x) { x.supports = SUPPORTS[x.id] || []; });
   var CHALLENGES = [
     { id: "quiet", n: "The quiet block", d: "Pull one block that causes no headline today, then watch a shock break the tower." },
@@ -306,13 +380,13 @@
     { id: "crisis", kind: "demand", job: "get money out fast in a crisis", n: "Money fast in a crisis", q: "A partner is hit by a disaster or a currency crisis and needs help within months.",
       carriers: ["fast", "field", "loans", "growthp", "grants"], need: 2, auds: ["partner"] },
     { id: "rival", kind: "demand", job: "match a rival's offer", n: "Match a rival's offer", q: "Another lender offers the partner a bigger, quicker package.",
-      carriers: ["fast", "dip", "dfc", "priv", "loans", "mdbco"], need: 2, auds: ["power"] },
+      carriers: ["fast", "dip", "dfc", "priv", "loans", "mdbco", "txfac"], need: 2, auds: ["power"] },
     { id: "grad", kind: "demand", job: "keep partners that outgrow grants", n: "Keep a partner that outgrows grants", q: "A strong performer reaches middle income and still wants to work with MCC.",
-      carriers: ["income", "loans", "third"], need: 2, auds: ["partner"] },
+      carriers: ["income", "loans", "third", "coinv"], need: 2, auds: ["partner"] },
     { id: "usgain", kind: "demand", job: "show what the US gets", n: "Show what the US gets", q: "A committee wants to see American firms, jobs or supply chains in the results.",
       carriers: ["priv", "dfc", "usroi", "brand", "bonus", "min", "buyam"], need: 2, auds: ["approp", "gop"] },
     { id: "scale", kind: "demand", job: "do much more", n: "Do much more", q: "The administration asks MCC to reach twice as many countries and people.",
-      carriers: ["staff", "loans", "mdbco", "growthp", "newagency", "income", "third"], need: 2, auds: ["omb"] }
+      carriers: ["staff", "loans", "mdbco", "growthp", "newagency", "income", "third", "onramp"], need: 2, auds: ["omb"] }
   ];
-  var D = { AUD: AUD, CATS: CATS, BLOCKS: BLOCKS, PRESETS: PRESETS, CHALLENGES: CHALLENGES, TESTS: TESTS, SLACK: 6 };
+  var D = { AUD: AUD, CATS: CATS, BLOCKS: BLOCKS, PRESETS: PRESETS, CHALLENGES: CHALLENGES, TESTS: TESTS, SOURCES: SOURCES, SLACK: 6 };
   export default D;

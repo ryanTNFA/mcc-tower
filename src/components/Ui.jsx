@@ -27,6 +27,15 @@ export function Cta({ soft, children }) {
   );
 }
 
+// Links to the published work a block or build rests on.
+export function Sources({ D, ids, label = "Source" }) {
+  return (
+    <p className="src">{label}{ids.length > 1 ? "s" : ""}:{" "}
+      {ids.map((s, i) => <span key={s}>{i > 0 && "; "}<a href={D.SOURCES[s].url} target="_blank" rel="noopener">{D.SOURCES[s].n}</a></span>)}
+    </p>
+  );
+}
+
 function useDismiss(open, close, ref) {
   useEffect(() => {
     if (!open) return;

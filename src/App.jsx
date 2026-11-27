@@ -5,7 +5,7 @@ import Tower from "./components/Tower.jsx";
 import Bench from "./components/Bench.jsx";
 import Detail from "./components/Detail.jsx";
 import Panels, { DIALS } from "./components/Panels.jsx";
-import { Menu, Modal, Cta } from "./components/Ui.jsx";
+import { Menu, Modal, Cta, Sources } from "./components/Ui.jsx";
 
 const BY = M.byId(D);
 const DEF = M.defaults(D);
@@ -47,6 +47,17 @@ export default function App() {
   const v = useMemo(() => M.verdict(D, r), [r]);
   const same = sameSet(on, DEF);
   const active = D.PRESETS.find(p => sameSet(M.preset(D, p), on));
+  // For a proposal, the other proposal it shares the most added blocks with.
+  const near = useMemo(() => {
+    const real = p => p.g !== "fun" && Array.isArray(p.add) && p.add.length;
+    if (!active || !real(active)) return null;
+    let best = null;
+    D.PRESETS.filter(p => p !== active && real(p)).forEach(p => {
+      const shared = active.add.filter(i => p.add.includes(i));
+      if (shared.length && (!best || shared.length > best.shared.length)) best = { p, shared };
+    });
+    return best;
+  }, [active]);
 
   // A pasted link to another build loads it, even in a tab that is already open.
   useEffect(() => {
@@ -92,6 +103,7 @@ export default function App() {
           <Menu label="Start from" items={group("serious")} active={active && active.id} onPick={loadPreset} />
           <Menu label="CGD's options" items={group("cgd")} active={active && active.id} onPick={loadPreset} />
           <Menu label="Cautionary tales" items={group("fun")} active={active && active.id} onPick={loadPreset} />
+          {group("tnfa").map(p => <button key={p.id} className={"pill" + (active && active.id === p.id ? " on" : "")} title={p.quip} onClick={() => loadPreset(p)}>{p.n}</button>)}
         </nav>
         <div className="acts">
           <button className="pill" onClick={() => setModal("about")}>How this works</button>
@@ -111,6 +123,8 @@ export default function App() {
             <h2>{v.title}</h2>
             <p>{v.line}{touched && !same && <> <Cta soft>Why</Cta></>}</p>
             {active && active.id !== "built" && <p className="quip">{active.quip}</p>}
+            {near && <p className="near">Closest proposal: {near.p.n}. Both add {near.shared.map(i => BY[i].n.toLowerCase()).join(", ")}.</p>}
+            {active && active.src.length > 0 && <Sources D={D} ids={active.src} />}
           </div>
           <Tower D={D} BY={BY} r={r} on={on} focus={focus} sel={sel} test={test} allLinks={allLinks}
             onSelect={id => setSel(s => s === id ? null : id)} onHover={setHover} />
@@ -148,13 +162,17 @@ export default function App() {
           </ol>
           <h3>Reading the tower</h3>
           <ul>
-            <li>A grey line points to what a block rests on. If that block is pulled, the one above is weakened.</li>
+            <li>A solid line points to what a block rests on. If that block is pulled, the one above is weakened.</li>
             <li>A green line points to what a block reinforces. A reinforced block does more for its backers.</li>
             <li>An orange dashed line points to what a block leans on. A strained block does less.</li>
             <li>Words, not numbers, compare your build with MCC as built: up a lot, down a little, and so on.</li>
           </ul>
           <h3>Sources and judgment</h3>
-          <p>Audience, rigor, leverage, load, strain and support scores are the author's judgment and will differ by country and by year. Blocks tagged Cited or Proposed rest on published sources listed in the note; blocks tagged CGD, 2026 come from CGD's <a href="https://www.cgdev.org/publication/defining-post-usaid-era-five-options-what-comes-next" target="_blank" rel="noopener">five options paper</a>. Blocks tagged Illustrative or My read do not rest on a source. The deal profile borrows Judd Devermont's four types of transaction ("On Transactionalism," Post Strategy, 2026); he does not discuss MCC, and the mapping onto these blocks is ours.</p>
+          <p>Audience, rigor, leverage, load, strain and support scores are the author's judgment and will differ by country and by year. Blocks tagged Cited or Proposed rest on published sources listed in the note; blocks tagged CGD, 2026 come from CGD's <a href="https://www.cgdev.org/publication/defining-post-usaid-era-five-options-what-comes-next" target="_blank" rel="noopener">five options paper</a>. Blocks tagged TNFA, 2026 come from The New Foreign Assistance's Getting to Growth proposals. The author works at TNFA; its package is scored by the same rules as every other build, including what it costs. Blocks tagged Illustrative or My read do not rest on a source. The deal profile borrows Judd Devermont's four types of transaction ("On Transactionalism," Post Strategy, 2026); he does not discuss MCC, and the mapping onto these blocks is ours.</p>
+          <h3>Proposals and research cited</h3>
+          <ul className="srcs">
+            {Object.entries(D.SOURCES).map(([k, s]) => <li key={k}><a href={s.url} target="_blank" rel="noopener">{s.n}</a></li>)}
+          </ul>
           <p className="note">Jenga is a registered trademark of its owner. This project is an independent policy explainer and is not affiliated with, sponsored by, or endorsed by the owner of Jenga or by Hasbro. The tower of blocks is used only as a familiar metaphor.</p>
           <p><Cta /></p>
         </Modal>

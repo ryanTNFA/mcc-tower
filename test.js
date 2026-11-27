@@ -13,7 +13,9 @@ D.BLOCKS.forEach(b => {
   b.strains.concat(b.supports).forEach(s => { assert(ids.has(s.t), b.id + ">" + s.t); assert(s.why, b.id + " link needs a reason"); });
   assert(D.CATS[b.cat], b.id + " category");
 });
-D.PRESETS.forEach(p => { if (p.add !== "ALL") p.add.concat(p.drop).forEach(i => assert(ids.has(i), i)); });
+D.PRESETS.forEach(p => { if (p.add !== "ALL") p.add.concat(p.drop).forEach(i => assert(ids.has(i), i)); p.src.forEach(s => assert(D.SOURCES[s], p.id + " source " + s)); });
+D.BLOCKS.forEach(b => { b.src.forEach(s => assert(D.SOURCES[s], b.id + " source " + s)); if (/^Proposed|^Cited/.test(b.basis)) assert(b.src.length, b.id + " is tagged " + b.basis + " but links no source"); });
+Object.values(D.SOURCES).forEach(s => assert(/^https:\/\//.test(s.url), s.n));
 D.TESTS.forEach(t => { t.carriers.forEach(i => assert(ids.has(i), t.id + " " + i)); t.auds.forEach(a => assert(a === "rigor" || a in M.AUDIX, a)); });
 (function () { const seen = {}; function walk(id, path) { assert(!path.includes(id), "cycle " + path.concat(id).join(">")); if (seen[id]) return; D.BLOCKS.find(b => b.id === id).needs.forEach(n => walk(n, path.concat(id))); seen[id] = 1; } D.BLOCKS.forEach(b => walk(b.id, [])); })();
 
