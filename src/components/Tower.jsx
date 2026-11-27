@@ -30,7 +30,26 @@ function edgePoint(r, dx, dy) {
   const sx = dx ? (r.w / 2) / Math.abs(dx) : Infinity, sy = dy ? (r.h / 2) / Math.abs(dy) : Infinity, s = Math.min(sx, sy);
   return [cx + dx * s, cy + dy * s];
 }
+const f1 = n => n.toFixed(1);
+// Neighbours share an edge, so a straight line between them would be a few pixels long and hidden in the gap.
+// Draw those as an arch that rises out of one block and lands in the other, over the edge they share.
+function neighbourPath(a, b) {
+  const gx = Math.max(b.x - (a.x + a.w), a.x - (b.x + b.w)), gy = Math.max(b.y - (a.y + a.h), a.y - (b.y + b.h));
+  if (gx > 24 || gy > 24) return null;
+  const h = 40;
+  if (gy <= 0 || (gx > gy && gx >= 0)) { // side by side: arch over the top
+    const right = b.x > a.x, y = Math.min(a.y, b.y) + 10;
+    const px = right ? a.x + a.w - 30 : a.x + 30, qx = right ? b.x + 30 : b.x + b.w - 30;
+    return `M${f1(px)},${f1(y)} C${f1(px)},${f1(y - h)} ${f1(qx)},${f1(y - h)} ${f1(qx)},${f1(y)}`;
+  }
+  // stacked: arch out to the right
+  const down = b.y > a.y, x = Math.max(a.x + a.w, b.x + b.w) - 12;
+  const py = down ? a.y + a.h - 18 : a.y + 18, qy = down ? b.y + 18 : b.y + b.h - 18;
+  return `M${f1(x)},${f1(py)} C${f1(x + h)},${f1(py)} ${f1(x + h)},${f1(qy)} ${f1(x)},${f1(qy)}`;
+}
 function path(a, b) {
+  const near = neighbourPath(a, b);
+  if (near) return near;
   const dx = (b.x + b.w / 2) - (a.x + a.w / 2), dy = (b.y + b.h / 2) - (a.y + a.h / 2);
   const p = edgePoint(a, dx, dy), q = edgePoint(b, -dx, -dy), len = Math.hypot(dx, dy) || 1, k = Math.min(36, len * 0.22);
   const cx = (p[0] + q[0]) / 2 - dy / len * k, cy = (p[1] + q[1]) / 2 + dx / len * k;
@@ -115,9 +134,13 @@ export default function Tower({ D, BY, r, on, focus, sel, test, allLinks, onSele
             </marker>
           ))}
         </defs>
+        {/* a light outline under each line keeps it readable where it crosses a block */}
+        {shown.map((l, i) => pos[l.from] && pos[l.to] && (
+          <path key={"h" + i} d={path(pos[l.from], pos[l.to])} className={"halo" + (focus ? "" : " faint")} style={{ strokeWidth: 5 + l.amt * 0.8 }} />
+        ))}
         {shown.map((l, i) => pos[l.from] && pos[l.to] && (
           <path key={i} d={path(pos[l.from], pos[l.to])} className={"ln " + l.kind + (focus ? "" : " faint")}
-            style={{ strokeWidth: 1.2 + l.amt * 0.8 }} markerEnd={"url(#ar-" + l.kind + ")"} />
+            style={{ strokeWidth: 2 + l.amt * 0.8 }} markerEnd={"url(#ar-" + l.kind + ")"} />
         ))}
       </svg>
     </div>
