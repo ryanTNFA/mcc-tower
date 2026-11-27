@@ -7,8 +7,8 @@
    its money does what it says). Rigor is a property of the instrument, not a group of people.
    spd: effect on speed (+ faster). trust/goal/one: delivery record, moving goalposts, one-sided terms.
    strains: other blocks this one loads. needs: blocks it rests on (strength halves for each one missing);
-   nwhy gives the reason for each. All scores are judgment. */
-(function (root) {
+   nwhy gives the reason for each. Supports (what a block reinforces) are listed together in SUPPORTS below.
+   TESTS holds the shocks and the newer demands. All scores are judgment. */
   var AUD = [
     { id: "dem", n: "Democrats and NGO allies", s: "Democrats" }, { id: "gop", n: "Republicans, conservatives", s: "Republicans" },
     { id: "omb", n: "OMB and White House", s: "OMB" }, { id: "state", n: "State leadership", s: "State" },
@@ -121,7 +121,7 @@
       "The partner government funds a set share of the compact.", "Illustrative"),
     // ---- evidence ----
     b("rct", "Impact evaluation for every project", "RCT mandate", "evid", 0, [2,1,1,0,1,-1,-1,-1], 1, 0, 0, 2,
-      { spd: -2, trust: 1, strains: [st("eval", 0.5, "one method crowds out the others"), st("diag", 0.5, "projects get picked for evaluability")] },
+      { spd: -2, trust: 1, strains: [st("diag", 0.5, "projects get picked for evaluability")] },
       "Every project must carry a randomized or quasi-experimental impact evaluation.", "Illustrative"),
     b("errwaive", "ERR waived for strategic projects", "exception route", "evid", 0, [-1,2,-1,3,-1,1,2,2], -3, 2, 0, 0,
       { spd: 1, strains: [st("err", 2, "the exception becomes the route"), st("eval", 0.5, "less to evaluate against")] },
@@ -242,7 +242,7 @@
     { id: "statecraft", g: "serious", n: "Statecraft build", add: ["dip", "min", "dfc", "priv", "usroi", "waiver", "third", "ban"], drop: [], quip: "A compact is a deal, so make it a good one for us." },
     { id: "approp", g: "serious", n: "Appropriator's build", add: ["brand", "cofin", "buyam", "earmark"], drop: [], quip: "If we are paying for it, it will say so on the sign." },
     // CGD's options as they touch MCC. Options 2 (a revived USAID) and the lifesaving-aid agency sit outside MCC.
-    { id: "cgd3", g: "cgd", n: "Option 3: MCC as the growth agency", add: ["staff", "loans", "income", "third", "impact", "absorb", "growthp", "rescis"], drop: [], quip: "A bigger budget, more tools, more countries. CGD would keep the compact disciplines; watch what holds them up." },
+    { id: "cgd3", g: "cgd", n: "Option 3: MCC as the growth agency", add: ["staff", "loans", "income", "third", "impact", "absorb", "growthp", "rescis"], drop: [], quip: "A bigger budget, more tools and more countries, with the compact disciplines kept." },
     { id: "cgd34", g: "cgd", n: "Option 3 plus the banks", add: ["staff", "loans", "income", "third", "impact", "absorb", "growthp", "rescis", "mdbco"], drop: [], quip: "CGD's suggested pairing: a stronger MCC with more money through the development banks." },
     { id: "cgd5", g: "cgd", n: "Option 5: one development agency", add: ["newagency", "loans", "income", "absorb", "growthp"], drop: [], quip: "Every tool under one roof. The roof is new." },
     { id: "cgd5s", g: "cgd", n: "Option 5, smaller: merge with DFC", add: ["merge", "loans", "income"], drop: [], quip: "CGD's less ambitious route to one agency." },
@@ -254,25 +254,65 @@
     { id: "fortress", g: "fun", n: "Paperwork fortress", add: ["rct", "safeg", "cofin", "sector", "local", "brand"], drop: [], quip: "Nothing will go wrong, because nothing will get built." },
     { id: "speedrun", g: "fun", n: "Speed run", add: ["fast", "errwaive", "waiver", "polproj"], drop: ["diag"], quip: "Signed in a year. We will find out what it was for later." }
   ];
+  // What a block reinforces. Support works like strain in reverse: it lifts the target's strength.
+  // Many proposals help some part of the tower as well as leaning on another; both show on the map.
+  var SUPPORTS = {
+    priv: [st("err", 0.5, "life-cycle costing and investor input sharpen appraisal")],
+    dip: [st("inc", 0.5, "high-level attention raises the prize for reforming")],
+    dfc: [st("priv", 0.5, "DFC finance follows the private-sector work")],
+    buyam: [st("stat", 0.5, "US jobs give members a reason to fund it")],
+    local: [st("own", 0.5, "local firms build capacity that stays")],
+    earmark: [st("stat", 0.5, "members who get their sector defend the account")],
+    income: [st("inc", 0.5, "more countries have a reason to reform to qualify")],
+    cofin: [st("own", 1, "a partner paying a share owns the result")],
+    rct: [st("eval", 1, "more and better impact evidence")],
+    safeg: [st("fid", 0.5, "reviews catch problems before money moves")],
+    brand: [st("stat", 0.5, "visible credit helps the case in Congress")],
+    cboard: [st("dfc", 1, "one board lines up the two pipelines")],
+    loans: [st("reg", 0.5, "lending can finance bigger cross-border projects")],
+    third: [st("own", 0.5, "partners build capacity that carries across compacts")],
+    noclock: [st("own", 0.5, "partners set the pace")],
+    field: [st("diag", 1, "teams on the ground see which constraints stop deals"), st("dfc", 0.5, "they bring DFC deals that compacts can unlock")],
+    staff: [st("fid", 0.5, "more people to oversee procurement and the fiscal agent"), st("own", 0.5, "more help for partners running programs")],
+    impact: [st("eval", 0.5, "more interventions get evaluated")],
+    absorb: [st("thr", 0.5, "USADF and USTDA bring early-stage tools")],
+    rescis: [st("clock", 1, "the term holds when the money holds")],
+    growthp: [st("reg", 1, "more money for corridors and power pools")],
+    depsec: [st("stat", 0.5, "a senior champion inside the department")],
+    mdbco: [st("err", 0.5, "a second appraisal from the bank")]
+  };
+  BLOCKS.forEach(function (x) { x.supports = SUPPORTS[x.id] || []; });
   var CHALLENGES = [
-    { id: "quiet", n: "The quiet block", d: "Pull one block that causes no headline today, then watch a stress test fail." },
+    { id: "quiet", n: "The quiet block", d: "Pull one block that causes no headline today, then watch a shock break the tower." },
     { id: "state", n: "Something for State", d: "Raise State's backing clearly while keeping most of the tower's economic rigor." },
-    { id: "lunch", n: "Free lunch", d: "Add three bench blocks and still hold all five shocks." },
+    { id: "meet", n: "New jobs, same footing", d: "Meet two demands the tower as built cannot, and still hold all five shocks." },
     { id: "both", n: "Both sides of the aisle", d: "Change the tower so Democrats and Republicans both end up above where they started." },
     { id: "trim", n: "Lean and loved", d: "Pull two blocks and still hold all five shocks." }
   ];
-  var SHOCKS = [
-    { id: "cut", n: "Budget cut", q: "An appropriations fight puts the account on the table.",
+  // Two kinds of test. A shock asks whether the tower stays standing; the tower as built was designed for these.
+  // A demand asks whether the tower can do a job people now want from it; the tower as built was not designed for
+  // most of these. A demand is met when its best `need` carriers are in the tower and holding.
+  var TESTS = [
+    { id: "cut", kind: "shock", n: "Budget cut", q: "An appropriations fight puts the account on the table.",
       carriers: ["eval", "err", "fid", "clock", "stat", "lean"], auds: ["approp", "omb"] },
-    { id: "admin", n: "Change of administration", q: "A new team asks why this agency exists.",
+    { id: "admin", kind: "shock", n: "Change of administration", q: "A new team asks why this agency exists.",
       carriers: ["stat", "board", "sel", "eval"], auds: ["dem", "gop"] },
-    { id: "flop", n: "Flagship project flops", q: "A big investment fails to raise incomes.",
+    { id: "flop", kind: "shock", n: "Flagship project flops", q: "A big investment fails to raise incomes.",
       carriers: ["diag", "err", "eval", "own"], auds: ["approp", "rigor"] },
-    { id: "scandal", n: "Scandal in a compact country", q: "Corruption or a coup hits a partner mid-compact.",
+    { id: "scandal", kind: "shock", n: "Scandal in a compact country", q: "Corruption or a coup hits a partner mid-compact.",
       carriers: ["sel", "fid", "tranche", "board"], auds: ["approp", "gop", "dem"] },
-    { id: "renege", n: "Partner reneges", q: "A government walks back its commitments.",
-      carriers: ["own", "tranche", "clock", "diag"], auds: ["partner", "power"] }
+    { id: "renege", kind: "shock", n: "Partner reneges", q: "A government walks back its commitments.",
+      carriers: ["own", "tranche", "clock", "diag"], auds: ["partner", "power"] },
+    { id: "crisis", kind: "demand", job: "get money out fast in a crisis", n: "Money fast in a crisis", q: "A partner is hit by a disaster or a currency crisis and needs help within months.",
+      carriers: ["fast", "field", "loans", "growthp", "grants"], need: 2, auds: ["partner"] },
+    { id: "rival", kind: "demand", job: "match a rival's offer", n: "Match a rival's offer", q: "Another lender offers the partner a bigger, quicker package.",
+      carriers: ["fast", "dip", "dfc", "priv", "loans", "mdbco"], need: 2, auds: ["power"] },
+    { id: "grad", kind: "demand", job: "keep partners that outgrow grants", n: "Keep a partner that outgrows grants", q: "A strong performer reaches middle income and still wants to work with MCC.",
+      carriers: ["income", "loans", "third"], need: 2, auds: ["partner"] },
+    { id: "usgain", kind: "demand", job: "show what the US gets", n: "Show what the US gets", q: "A committee wants to see American firms, jobs or supply chains in the results.",
+      carriers: ["priv", "dfc", "usroi", "brand", "bonus", "min", "buyam"], need: 2, auds: ["approp", "gop"] },
+    { id: "scale", kind: "demand", job: "do much more", n: "Do much more", q: "The administration asks MCC to reach twice as many countries and people.",
+      carriers: ["staff", "loans", "mdbco", "growthp", "newagency", "income", "third"], need: 2, auds: ["omb"] }
   ];
-  var D = { AUD: AUD, CATS: CATS, BLOCKS: BLOCKS, PRESETS: PRESETS, CHALLENGES: CHALLENGES, SHOCKS: SHOCKS, SLACK: 3 };
-  if (typeof module !== "undefined" && module.exports) module.exports = D; else root.DATA = D;
-})(this);
+  var D = { AUD: AUD, CATS: CATS, BLOCKS: BLOCKS, PRESETS: PRESETS, CHALLENGES: CHALLENGES, TESTS: TESTS, SLACK: 6 };
+  export default D;
