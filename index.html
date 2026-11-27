@@ -110,6 +110,7 @@ textarea{width:100%;min-height:70px;font:12px/1.4 ui-monospace,Consolas,monospac
 <details class="sub" style="margin-top:-6px"><summary style="cursor:pointer">What this is meant to show</summary>
 <ol style="margin:6px 0 0;padding-left:20px"><li>There is no single correct MCC. Each build serves someone.</li><li>Every addition is paid for by something already in the tower.</li><li>The bill rarely arrives the day you make the change. It arrives with the next shock.</li></ol></details>
 <div class="pgroup" id="presets"><span class="note">Start from:</span></div>
+<div class="pgroup" id="cgdsets"><span class="note">Or a path from CGD's <a href="https://www.cgdev.org/publication/defining-post-usaid-era-five-options-what-comes-next" target="_blank" rel="noopener">five options</a>, as it touches MCC:</span></div>
 <div class="pgroup" id="funsets" style="margin-bottom:16px"><span class="note">Or a cautionary tale:</span></div>
 
 <div class="grid">
@@ -146,7 +147,7 @@ textarea{width:100%;min-height:70px;font:12px/1.4 ui-monospace,Consolas,monospac
   </div>
 </div>
 <div class="end" id="end"><p><b>Why it comes out this way.</b> Every block has a backer, and every addition leans on something already in the tower. The argument is in the note.</p><p style="margin:0" id="endcta"></p></div>
-<p class="note" style="max-width:820px;margin-top:20px">How to read this. Audience, rigor, leverage, weight and strain scores are the author's judgment, not polled positions, and they will differ by country and by year. Blocks tagged Cited or Proposed rest on published sources listed in the note; blocks tagged Illustrative or My read do not. The deal profile borrows Judd Devermont's four types of transaction ("On Transactionalism," Post Strategy, 2026); he does not discuss MCC, and the mapping onto these blocks is ours.</p>
+<p class="note" style="max-width:820px;margin-top:20px">How to read this. Audience, rigor, leverage, weight and strain scores are the author's judgment, not polled positions, and they will differ by country and by year. Blocks tagged Cited or Proposed rest on published sources listed in the note (blocks tagged CGD, 2026 come from CGD's five options paper, linked above); blocks tagged Illustrative or My read do not. The deal profile borrows Judd Devermont's four types of transaction ("On Transactionalism," Post Strategy, 2026); he does not discuss MCC, and the mapping onto these blocks is ours.</p>
 <p class="note" style="max-width:820px">Jenga is a registered trademark of its owner. This project is an independent policy explainer and is not affiliated with, sponsored by, or endorsed by the owner of Jenga or by Hasbro. The tower of blocks is used only as a familiar metaphor.</p>
 </main>
 <script src="data.js"></script>
@@ -191,7 +192,7 @@ function render(){const r=M.evaluate(D,on);save();
   $("wob").style.width=Math.round(r.instability*100)+"%";$("wob").className=r.instability>0.6?"dn":"";$("wobn").textContent=r.instability<0.05?"steady":r.instability<0.35?"a little":r.instability<0.7?"swaying":"hold your breath";
   // bench
   document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",on.includes(c.dataset.id)));
-  document.querySelectorAll("#presets .pill,#funsets .pill").forEach(c=>{const p=D.PRESETS.find(x=>x.id===c.dataset.id);const s=M.preset(D,p);c.setAttribute("aria-pressed",s.length===on.length&&s.every(i=>on.includes(i)));});
+  document.querySelectorAll("#presets .pill,#cgdsets .pill,#funsets .pill").forEach(c=>{const p=D.PRESETS.find(x=>x.id===c.dataset.id);const s=M.preset(D,p);c.setAttribute("aria-pressed",s.length===on.length&&s.every(i=>on.includes(i)));});
   // statement
   const v=M.verdict(D,r),act=D.PRESETS.find(p=>{const s=M.preset(D,p);return s.length===on.length&&s.every(i=>on.includes(i));});
   $("verdict").innerHTML="<h2>What you built</h2><h3>"+v.title+"</h3>"+(act&&act.id!=="built"?'<p class="quip">'+act.n+": "+act.quip+"</p>":"")+"<p style='margin:0'>"+v.line+"</p>";
@@ -246,7 +247,7 @@ function detail(r){const X=$("detail");if(!last){X.innerHTML="<h2>Last move</h2>
   if(b.rig!==0)h+="<dt>Economic rigor</dt><dd>"+(b.rig>0?"Adds to it":"Costs some of it")+"</dd>";
   if(prev){const R=(a,p)=>p>0?a/p:(a>p?1.3:1),ch=D.AUD.map((a,i)=>({n:a.n,x:R(r.ratio[i],prev.ratio[i]),aud:true}));
     ch.push({n:"Gate",x:R(r.gateR,prev.gateR)},{n:"Prize",x:R(r.prizeR,prev.prizeR)},{n:"Economic rigor",x:R(r.rigR,prev.rigR)});
-    const shown=ch.filter(c=>Math.abs(c.x-1)>=0.03).sort((p,q)=>Math.abs(q.x-1)-Math.abs(p.x-1)).slice(0,6);
+    const shown=ch.filter(c=>M.change(c.x).dir!=="same").sort((p,q)=>Math.abs(q.x-1)-Math.abs(p.x-1)).slice(0,6);
     h+="<dt>What this move changed</dt><dd>"+(shown.length?shown.map(c=>c.n+" "+chg(c.x,c.aud)).join("; "):"Nothing you can see today. Try a stress test.")+"</dd>";}
   h+="</dl><details><summary>Disagree? Edit this block's scores</summary><div class='edit'>"+D.AUD.map((a,i)=>"<label>"+a.n+"<input type='number' min='-3' max='3' step='1' id='e_a"+i+"' value='"+b.a[i]+"'></label>").join("")+
     "<label>Economic rigor (-3 to 3)<input type='number' min='-3' max='3' step='1' id='e_rig' value='"+b.rig+"'></label><label>Partners want it (0-3)<input type='number' min='0' max='3' id='e_want' value='"+b.want+"'></label><label>US gate (0-3)<input type='number' min='0' max='3' id='e_gate' value='"+b.gate+"'></label><label>Load<input type='number' min='0' max='5' id='e_wt' value='"+b.wt+"'></label></div></details>";
@@ -255,7 +256,7 @@ function detail(r){const X=$("detail");if(!last){X.innerHTML="<h2>Last move</h2>
     if(k[0]==="a"&&k.length===2)b.a[+k[1]]=Math.max(-3,Math.min(3,v));else if(k==="rig")b.rig=Math.max(-3,Math.min(3,v));else b[k]=Math.max(0,v);prev=null;const open=true;render();const d=$("detail").querySelector("details");if(d)d.open=open;});
 }
 // ---- static controls ----
-D.PRESETS.forEach(p=>{const e=el("button","pill"+(p.g==="fun"?" fun":""),p.n);e.dataset.id=p.id;e.title=p.quip;e.onclick=()=>setPreset(p);$(p.g==="fun"?"funsets":"presets").appendChild(e);});
+D.PRESETS.forEach(p=>{const e=el("button","pill"+(p.g==="fun"?" fun":""),p.n);e.dataset.id=p.id;e.title=p.quip;e.onclick=()=>setPreset(p);$(p.g==="fun"?"funsets":p.g==="cgd"?"cgdsets":"presets").appendChild(e);});
 const cats={};D.BLOCKS.filter(b=>!b.on).forEach(b=>(cats[b.cat]=cats[b.cat]||[]).push(b));
 Object.keys(cats).forEach(c=>{$("bench").appendChild(el("h3","",D.CATS[c]));const w=el("div","chips");cats[c].forEach(b=>{const e=el("button","chip",b.n);e.dataset.id=b.id;e.title=b.d;e.onclick=()=>toggle(b.id);w.appendChild(e);});$("bench").appendChild(w);});
 TL.forEach((t,i)=>{const e=el("button","pill",t);e.onclick=()=>{DIALS.forEach(d=>tol[d[0]]=i);dials();render();};e.dataset.i=i;$("tolset").appendChild(e);});

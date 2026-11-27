@@ -151,7 +151,7 @@
     if (up && C.length) return { title: "An MCC for " + H + ", paid for in " + paid[0], line: "Gains: " + H + ". Costs: " + list(top) + "." };
     if (r.dil < 0.9) return { title: "A crowded MCC", line: "More asks than the agency can carry, so every block does less of its job." + (paid.length ? " Costs: " + list(top) + "." : "") };
     if (up) return { title: "More for " + H + ", and no bill yet", line: "Nothing has dropped much today. Run the stress tests before you trust that." };
-    if (C.length) return { title: "A smaller MCC", line: "Costs: " + list(top) + ". No group gains by a clear margin." };
+    if (C.length) return { title: r.pulled.length ? "A smaller MCC" : "More weight, no clear winner", line: "Costs: " + list(top) + ". No group gains by a clear margin." };
     if (r.rigR > 1.08) return { title: "A more rigorous MCC", line: "More economic rigor, and nothing has dropped much today. Run the stress tests before you trust that." };
     return { title: "MCC, lightly edited", line: "Nothing moved much today. Run the stress tests before you trust that." };
   }
