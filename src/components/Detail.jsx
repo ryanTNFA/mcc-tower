@@ -1,5 +1,5 @@
 import * as M from "../model/model.js";
-import { Chg, Sources } from "./Ui.jsx";
+import { Chg, Sources, Placeholder } from "./Ui.jsx";
 
 // Everything about one block: what it is, who backs it, and how it connects to the rest of the tower.
 export default function Detail({ D, BY, r, id, last, onToggle, onClose, onEdit }) {
@@ -31,6 +31,7 @@ export default function Detail({ D, BY, r, id, last, onToggle, onClose, onEdit }
         </div>
         <button className="x" onClick={onClose} aria-label="Close">×</button>
       </div>
+      {b.ph && <Placeholder />}
       <p>{b.d}</p>
       {b.src.length > 0 && <Sources D={D} ids={b.src} />}
       <button className="cta act" onClick={() => onToggle(id)}>{action}</button>

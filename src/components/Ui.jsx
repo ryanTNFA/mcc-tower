@@ -36,6 +36,15 @@ export function Sources({ D, ids, label = "Source" }) {
   );
 }
 
+// Shown wherever placeholder TNFA material appears, so no one reads it as TNFA's position.
+export function Placeholder() {
+  return (
+    <div className="ph-banner" role="note">
+      <b>Placeholder, not a TNFA proposal.</b> These blocks were put together from unreviewed internal drafts to test the idea. They do not represent TNFA's approach, and TNFA has not reviewed or endorsed them.
+    </div>
+  );
+}
+
 function useDismiss(open, close, ref) {
   useEffect(() => {
     if (!open) return;

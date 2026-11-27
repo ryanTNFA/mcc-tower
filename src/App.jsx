@@ -5,7 +5,7 @@ import Tower from "./components/Tower.jsx";
 import Bench from "./components/Bench.jsx";
 import Detail from "./components/Detail.jsx";
 import Panels, { DIALS } from "./components/Panels.jsx";
-import { Menu, Modal, Cta, Sources } from "./components/Ui.jsx";
+import { Menu, Modal, Cta, Sources, Placeholder } from "./components/Ui.jsx";
 
 const BY = M.byId(D);
 const DEF = M.defaults(D);
@@ -119,6 +119,7 @@ export default function App() {
 
         <section className="col-center">
           <div className="verdict" aria-live="polite">
+            {on.some(i => BY[i].ph) && <Placeholder />}
             <p className="kicker">What you built{active && active.id !== "built" ? " · " + active.n : ""}</p>
             <h2>{v.title}</h2>
             <p>{v.line}{touched && !same && <> <Cta soft>Why</Cta></>}</p>
@@ -168,7 +169,7 @@ export default function App() {
             <li>Words, not numbers, compare your build with MCC as built: up a lot, down a little, and so on.</li>
           </ul>
           <h3>Sources and judgment</h3>
-          <p>Audience, rigor, leverage, load, strain and support scores are the author's judgment and will differ by country and by year. Blocks tagged Cited or Proposed rest on published sources listed in the note; blocks tagged CGD, 2026 come from CGD's <a href="https://www.cgdev.org/publication/defining-post-usaid-era-five-options-what-comes-next" target="_blank" rel="noopener">five options paper</a>. Blocks tagged TNFA, 2026 come from The New Foreign Assistance's Getting to Growth proposals. The author works at TNFA; its package is scored by the same rules as every other build, including what it costs. Blocks tagged Illustrative or My read do not rest on a source. The deal profile borrows Judd Devermont's four types of transaction ("On Transactionalism," Post Strategy, 2026); he does not discuss MCC, and the mapping onto these blocks is ours.</p>
+          <p>Audience, rigor, leverage, load, strain and support scores are the author's judgment and will differ by country and by year. Blocks tagged Cited or Proposed rest on published sources listed in the note; blocks tagged CGD, 2026 come from CGD's <a href="https://www.cgdev.org/publication/defining-post-usaid-era-five-options-what-comes-next" target="_blank" rel="noopener">five options paper</a>. Blocks tagged Placeholder, and the placeholder TNFA-style package, are not TNFA proposals: they were put together from unreviewed internal drafts to test the idea, and TNFA has not reviewed or endorsed them. The author works at TNFA. Blocks tagged Illustrative or My read do not rest on a source. The deal profile borrows Judd Devermont's four types of transaction ("On Transactionalism," Post Strategy, 2026); he does not discuss MCC, and the mapping onto these blocks is ours.</p>
           <h3>Proposals and research cited</h3>
           <ul className="srcs">
             {Object.entries(D.SOURCES).map(([k, s]) => <li key={k}><a href={s.url} target="_blank" rel="noopener">{s.n}</a></li>)}

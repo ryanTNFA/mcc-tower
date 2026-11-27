@@ -21,6 +21,7 @@ export default function Bench({ D, BY, on, sel, onSelect, onToggle, onHover, onC
                   onMouseEnter={() => onHover(b.id)} onMouseLeave={() => onHover(null)}>
                   <button className="bname" onClick={() => onSelect(b.id)} title={b.d}>
                     <b>{b.n}</b>
+                    {b.ph && <span className="ph-tag">Placeholder, not a TNFA proposal</span>}
                     {h.length > 0 && <span className="helps">Helps with: {h.join("; ")}</span>}
                   </button>
                   <button className={"add" + (isOn ? " on" : "")} onClick={() => onToggle(b.id)}

@@ -122,7 +122,7 @@ export default function Tower({ D, BY, r, on, focus, sel, test, allLinks, onSele
   }
 
   return (
-    <div className="stage" ref={stage}>
+    <div className="stage" ref={stage} style={{ "--rows": rows.length }}>
       <div className="tower" style={{ gap }}>
         {rows.map((ids, i) => <div key={i} className="lvl" style={{ height: rowH }}>{ids.map(block)}</div>)}
       </div>
