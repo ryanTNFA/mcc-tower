@@ -1,0 +1,75 @@
+import { useEffect, useRef, useState } from "react";
+import * as M from "../model/model.js";
+import { ARTICLE } from "../article.js";
+
+// Change in words and an arrow, compared with the tower as built.
+export function Chg({ x, aud }) {
+  const c = M.change(x, aud);
+  return <span className={"chg " + c.dir}>{c.dir === "up" ? "▲ " : c.dir === "down" ? "▼ " : "– "}{c.word}</span>;
+}
+
+export function Meter({ label, x, aud }) {
+  const w = x <= 0 ? 3 : Math.max(0, Math.min(1.5, x)) / 1.5 * 100;
+  return (
+    <div className="row">
+      <span>{label}</span>
+      <span className="meter"><i className={x <= 0 ? "neg" : x < 0.97 ? "dn" : ""} style={{ width: w + "%" }} /></span>
+      <Chg x={x} aud={aud} />
+    </div>
+  );
+}
+
+export function Cta({ soft, children }) {
+  return (
+    <a className={"cta" + (soft ? " soft" : "")} href={ARTICLE.url} target="_blank" rel="noopener">
+      {children || "Read the note: " + ARTICLE.title} →
+    </a>
+  );
+}
+
+function useDismiss(open, close, ref) {
+  useEffect(() => {
+    if (!open) return;
+    const away = e => { if (ref && ref.current && !ref.current.contains(e.target)) close(); };
+    const key = e => { if (e.key === "Escape") close(); };
+    if (ref) document.addEventListener("pointerdown", away);
+    document.addEventListener("keydown", key);
+    return () => { document.removeEventListener("pointerdown", away); document.removeEventListener("keydown", key); };
+  }, [open, close, ref]);
+}
+
+// A dropdown of presets.
+export function Menu({ label, items, active, onPick }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+  useDismiss(open, () => setOpen(false), ref);
+  const cur = items.some(p => p.id === active);
+  return (
+    <div className="menu" ref={ref}>
+      <button className={"pill" + (cur ? " on" : "")} aria-expanded={open} aria-haspopup="menu" onClick={() => setOpen(!open)}>
+        {label} <span aria-hidden="true">▾</span>
+      </button>
+      {open && (
+        <div className="menu-pop" role="menu">
+          {items.map(p => (
+            <button key={p.id} role="menuitem" className={"menu-item" + (p.id === active ? " on" : "")} onClick={() => { onPick(p); setOpen(false); }}>
+              <b>{p.n}</b><span>{p.quip}</span>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function Modal({ title, onClose, children }) {
+  useDismiss(true, onClose, null);
+  return (
+    <div className="scrim" onClick={onClose}>
+      <div className="modal" role="dialog" aria-modal="true" aria-label={title} onClick={e => e.stopPropagation()}>
+        <div className="modal-head"><h2>{title}</h2><button className="x" onClick={onClose} aria-label="Close">×</button></div>
+        <div className="modal-body">{children}</div>
+      </div>
+    </div>
+  );
+}
