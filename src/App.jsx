@@ -36,7 +36,6 @@ export default function App() {
   const [benchOpen, setBenchOpen] = useState(false);
   const [touched, setTouched] = useState(false);
   const [allLinks, setAllLinks] = useState(false);
-  const [showProfile, setShowProfile] = useState(false);
   const [rev, setRev] = useState(0);
   const [won, setWon] = useState({});
   const [copied, setCopied] = useState(false);
@@ -143,7 +142,7 @@ export default function App() {
 
         <section className="col-right">
           <Panels D={D} BY={BY} r={r} k={k} all={all} same={same} tab={tab} setTab={setTab} focusTest={focusTest} setFocusTest={setFocusTest}
-            tol={tol} setTol={setTol} won={won} showProfile={showProfile} setShowProfile={setShowProfile} />
+            tol={tol} setTol={setTol} won={won} />
           {sel && <Detail D={D} BY={BY} r={r} id={sel} last={last} onToggle={toggle} onClose={() => setSel(null)} onEdit={edit} />}
         </section>
       </main>
@@ -169,7 +168,7 @@ export default function App() {
             <li>Words, not numbers, compare your build with MCC as built: up a lot, down a little, and so on.</li>
           </ul>
           <h3>Sources and judgment</h3>
-          <p>Audience, rigor, leverage, load, strain and support scores are the author's judgment and will differ by country and by year. Blocks tagged Cited or Proposed rest on published sources listed in the note; blocks tagged CGD, 2026 come from CGD's <a href="https://www.cgdev.org/publication/defining-post-usaid-era-five-options-what-comes-next" target="_blank" rel="noopener">five options paper</a>. Blocks tagged Placeholder, and the placeholder TNFA-style package, are not TNFA proposals: they were put together from unreviewed internal drafts to test the idea, and TNFA has not reviewed or endorsed them. The author works at TNFA. Blocks tagged Illustrative or My read do not rest on a source. The deal profile borrows Judd Devermont's four types of transaction ("On Transactionalism," Post Strategy, 2026); he does not discuss MCC, and the mapping onto these blocks is ours.</p>
+          <p>Audience, rigor, leverage, load, strain and support scores are the author's judgment and will differ by country and by year. Blocks tagged Cited or Proposed rest on published sources listed in the note; blocks tagged CGD, 2026 come from CGD's <a href="https://www.cgdev.org/publication/defining-post-usaid-era-five-options-what-comes-next" target="_blank" rel="noopener">five options paper</a>. Blocks tagged Placeholder, and the placeholder TNFA-style package, are not TNFA proposals: they were put together from unreviewed internal drafts to test the idea, and TNFA has not reviewed or endorsed them. The author works at TNFA. Blocks tagged Illustrative or My read do not rest on a source.</p>
           <h3>Proposals and research cited</h3>
           <ul className="srcs">
             {Object.entries(D.SOURCES).map(([k, s]) => <li key={k}><a href={s.url} target="_blank" rel="noopener">{s.n}</a></li>)}

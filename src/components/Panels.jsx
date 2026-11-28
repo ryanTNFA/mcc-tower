@@ -53,7 +53,7 @@ function Tests({ D, all, focusTest, setFocusTest }) {
   );
 }
 
-function Backers({ D, r, showProfile }) {
+function Backers({ D, r }) {
   const used = r.load / r.budget, cw = r.dil < 1 ? ["more than it can carry", "down"] : used > 0.85 ? ["nearly full", "same"] : ["room left", "up"];
   return (
     <div>
@@ -65,7 +65,6 @@ function Backers({ D, r, showProfile }) {
       <Meter label="Economic rigor: can it show the money works" x={r.rigR} />
       <div className="row"><span>Load on staff, time, money</span><span className="meter"><i className={r.dil < 1 ? "dn" : ""} style={{ width: Math.min(100, used * 66.6) + "%" }} /></span><span className={"chg " + cw[1]}>{cw[0]}</span></div>
       {r.dil < 1 && <p className="note">Over capacity. Every block now does less of its job, for everyone. Larger staff or a bigger agency raise what the tower can carry.</p>}
-      {showProfile && <p><b>{r.profile.id[0].toUpperCase() + r.profile.id.slice(1)} deal.</b> {r.profile.why[0].toUpperCase() + r.profile.why.slice(1)}. <span className="note">Four types: contained, constructive, counterproductive, corrosive (after Devermont).</span></p>}
     </div>
   );
 }
@@ -78,7 +77,7 @@ function Try({ D, won }) {
   );
 }
 
-function Settings({ tol, setTol, showProfile, setShowProfile }) {
+function Settings({ tol, setTol }) {
   const TL = ["Cautious", "Balanced", "Bold"];
   return (
     <div>
@@ -93,7 +92,6 @@ function Settings({ tol, setTol, showProfile, setShowProfile }) {
           </div>
         ))}
       </div>
-      <label className="toggle"><input type="checkbox" checked={showProfile} onChange={e => setShowProfile(e.target.checked)} /> Show the deal profile under Backers</label>
     </div>
   );
 }

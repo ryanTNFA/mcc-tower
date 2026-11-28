@@ -66,16 +66,7 @@ export function evaluate(D, ids) {
   r.prizeR = r.prize / base.prize; r.gateR = r.gate / base.gate; r.lev = r.prizeR * r.gateR;
   r.rigR = r.rig / base.rig;
   r.trustR = r.trust / base.trust; r.spdD = r.spd - base.spd;
-  r.profile = profile(r);
   return r;
-}
-// Deal profile, after Devermont's four types. The mapping to blocks is ours.
-function profile(r) {
-  if (r.one >= 5) return { id: "corrosive", why: "terms tilt one way: the US takes more than the partner gets" };
-  if (r.goal >= 4) return { id: "counterproductive", why: "conditions keep being added that have little to do with the investment" };
-  if (r.trustR < 0.65) return { id: "counterproductive", why: "the delivery record that makes a deal believable has thinned" };
-  if (r.prizeR < 0.7) return { id: "contained", why: "the offer is narrow, so little rides on it either way" };
-  return { id: "constructive", why: "a wanted prize, a visible record of delivery, and terms tied to the investment" };
 }
 export var AUDIX = { dem: 0, gop: 1, omb: 2, state: 3, approp: 4, partner: 5, biz: 6, power: 7 };
 // Plain words for a ratio against the tower as built. Used everywhere a number would otherwise show.
