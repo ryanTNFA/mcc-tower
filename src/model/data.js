@@ -164,6 +164,12 @@
     b("staff", "Larger field staff", "more capacity", "struct", 0, [1,-2,-3,0,-1,1,0,1], 1, 0, 0, 0,
       { spd: 1, cap: 5, strains: [st("lean", 3, "it is no longer a small agency")] },
       "More people, in Washington and in country. Raises what the tower can carry.", "Illustrative"),
+    // New appropriated money for compacts. Dem +2: more development money. GOP 0: likes MCC, dislikes new spending.
+    // OMB -2: new money. State +2: more to offer partners. Approp 0: more to fund, and to find room for.
+    // Partners +3: bigger compacts. US business +2: more contracts. Power brokers +2: bigger deals.
+    b("budget", "Bigger compact budget", "new money", "struct", 0, [2,0,-2,2,0,3,2,2], 0, 3, 1, 2,
+      { strains: [st("lean", 1, "more money per head")] },
+      "More appropriated money for compacts and threshold programs, without an offset. Without more staff, a small agency strains to spend it well.", "Illustrative"),
     b("thrx", "Thresholds for scorecard misses", "wider ramp", "struct", 0, [1,1,0,3,0,2,1,2], 0, 2, 1, 2,
       { needs: ["thr"], nwhy: { thr: "it extends the threshold model" }, strains: [st("sel", 1, "money flows without passing"), st("inc", 1, "less reason to qualify")] },
       "Threshold-style programs for countries well short of the scorecard.", "Illustrative"),
@@ -209,13 +215,14 @@
         strains: [st("lean", 1.5, "a much bigger portfolio per head"), st("sel", 1, "many of those programs sit in countries that do not pass the scorecard"), st("clock", 0.5, "running programs do not fit a five-year compact")] },
       "Grant-based public investment and policy reform that moved from USAID to State shift to MCC. State sets direction through its board seat.", "Proposed (CGD, 2026)"),
 
-    // Deputy Secretary of State for Foreign Assistance on the MCC board (CGD Option 1).
-    // Dem +1: development gets a senior voice. GOP +1: a clear line of authority, but a new senior post.
-    // OMB +1: one accountable official. State +3: its top aid official steers MCC and DFC. Approp +1: one person to
-    // call. Partners 0, US business 0, power brokers 0: invisible from outside Washington.
-    b("depsec", "Deputy Secretary on the board", "State's top aid official", "arch", 0, [1,1,1,3,1,0,0,0], 0, 0, 1, 0,
+    // A Deputy Secretary of State for Foreign Assistance in State's seats on the MCC and DFC boards (CGD Option 1).
+    // The Secretary already chairs MCC's board by statute, so this changes who represents State, not whether State is there.
+    // Dem +1: development gets a dedicated senior official. GOP +1: a clear line of authority, but a new senior post.
+    // OMB +1: one accountable official. State +2: one official who turns up for both boards, though State already holds
+    // the chair. Approp +1: one person to call. Partners 0, US business 0, power brokers 0: invisible from outside Washington.
+    b("depsec", "Aid deputy in State's board seats", "a dedicated senior official", "arch", 0, [1,1,1,2,1,0,0,0], 0, 0, 1, 0,
       { strains: [st("board", 0.5, "one senior voice can steer the room")] },
-      "A Deputy Secretary of State for Foreign Assistance who sits on the MCC and DFC boards and is alternate governor at the development banks.", "Proposed (CGD, 2026)"),
+      "A new Deputy Secretary of State for Foreign Assistance who represents State on the MCC and DFC boards and is alternate governor at the development banks. The Secretary of State already chairs MCC's board, so this changes who represents State, not whether State has a seat.", "Proposed (CGD, 2026)"),
 
     // Co-financing development bank projects (CGD Option 4, paired with Option 3).
     // Dem +2: multilateral and cost-effective. GOP -1: skeptical of multilaterals and of losing the US label.
@@ -256,14 +263,16 @@
       { spd: 2, strains: [st("diag", 0.5, "a deal's bottleneck is not always the economy's binding constraint"), st("lean", 0.5, "a deal team inside a small agency")] },
       "A new facility, needing legislation, that funds the one reform or piece of infrastructure holding up a deal DFC or private investors would then finance.", "Placeholder, not a TNFA position"),
 
-    // Compacts for countries that fail on a single hurdle but can pay, with a 30-50% cash match held in escrow.
-    // Dem -1: reaches countries that fail on freedom or corruption. GOP +2: the partner pays a large share. OMB +3: more
-    // reach per US dollar. State +3: keeps partners such as Jordan or Thailand in play. Approp +2: a smaller taxpayer
-    // share. Partners +1: they pay, but they get in. US business +1, power brokers +1: bigger projects, more scrutiny.
-    b("coinv", "Co-invested compacts", "30-50% partner match in escrow", "cond", 0, [-1,2,3,3,2,1,1,1], 1, 1, 2, 2,
-      { needs: ["err", "fid"], nwhy: { err: "a match only helps if the project still passes the returns test", fid: "the escrowed match moves through the fiscal agent" },
+    // Skin in the game: every partner pays a cash share, and countries that fail on a single hurdle but can pay get in
+    // with a 30-50% match held in escrow. A bundle of partner co-financing and co-invested compacts.
+    // Dem 0: co-financing is welcome, but the paid route reaches countries that fail on freedom or corruption. GOP +2:
+    // partners pay a share. OMB +3: more reach per US dollar. State +3: keeps partners such as Jordan or Thailand in play.
+    // Approp +2: a smaller taxpayer share. Partners 0: every partner pays more, but more of them get in. US business +1:
+    // bigger projects. Power brokers 0: bigger projects, but their own money is on the line.
+    b("coinv", "Skin-in-the-game compacts", "partners pay a share", "cond", 0, [0,2,3,3,2,0,1,0], 2, 1, 2, 2,
+      { spd: -1, trust: 1, needs: ["err", "fid"], nwhy: { err: "a match only helps if the project still passes the returns test", fid: "the partner's share moves through the fiscal agent" },
         strains: [st("sel", 1, "countries that fail a hurdle get a compact"), st("inc", 0.5, "a paid route around the scorecard")] },
-      "Compacts for countries that miss the scorecard on one condition but have fiscal room, with the partner putting 30 to 50 percent in cash into escrow.", "Placeholder, not a TNFA position"),
+      "Every compact carries a partner cash share. Countries that miss the scorecard on one condition but have fiscal room can still qualify by putting 30 to 50 percent in cash into escrow. Covers partner co-financing, so adding both double counts it.", "Placeholder, not a TNFA position"),
 
     // Constraints analysis behind every State country strategy, under a new Economic Growth and Development Act.
     // Dem +1: evidence before money. GOP +1: discipline on spending. OMB +2: a test before money moves. State 0: a
@@ -272,7 +281,22 @@
     b("egda", "Growth diagnostics across government", "a growth law for State", "evid", 0, [1,1,2,0,1,1,1,-1], 3, 1, 1, 1,
       { needs: ["diag"], nwhy: { diag: "it carries MCC's method to State" },
         strains: [st("lean", 0.5, "MCC economists are asked to help other agencies")] },
-      "A new Economic Growth and Development Act that puts a constraints analysis behind every State country strategy and gives private investors one interagency front door.", "Placeholder, not a TNFA position")
+      "A new Economic Growth and Development Act that puts a constraints analysis behind every State country strategy and gives private investors one interagency front door.", "Placeholder, not a TNFA position"),
+
+    // DFC reports each year, by country, the constraints most likely to get deals over the line. MCC reads it.
+    // Dem +1: aims at what holds growth back. GOP +2: ties aid to private investment, no new agency. OMB +1: costs
+    // little. State +1: better information on each country. Approp +1: a visible link between aid and investment.
+    // Partners 0: an internal US report. US business +2: their blockers get heard. Power brokers 0: invisible to them.
+    b("dfcrep", "DFC constraints report", "what would get deals done", "state", 0, [1,2,1,1,1,0,2,0], 1, 0, 0, 1,
+      { strains: [st("diag", 0.25, "a deal's blocker is not always the economy's binding constraint")] },
+      "Each year DFC reports, country by country, the constraints most likely to get deals over the line. MCC weighs the report in its constraints analysis. No joint pipeline or forced coordination.", "Placeholder, not a TNFA position"),
+
+    // A fund for pioneer firms, paid for and run from State at arm's length. It sits outside MCC and puts no load on it.
+    // Dem +1: firms and jobs in poor countries. GOP +1: private-sector led. OMB -1: new money, and most bets fail.
+    // State +2: a growth tool State controls. Approp -1: failures will be visible. Partners +2: new industries.
+    // US business +2: co-investment openings. Power brokers +1: money for firms, some of them connected.
+    b("pff", "Pioneer Firms Fund at State", "economic discovery", "arch", 0, [1,1,-1,2,-1,2,2,1], 0, 1, 0, 0, {},
+      "A State-funded vehicle, run at arm's length, that backs the first firms to try a new product or industry in a partner country. Discovery means many failures, so it would not pass MCC's returns hurdle or fit a compact clock. It sits outside MCC.", "Placeholder, not a TNFA position")
   ];
   var PRESETS = [
     { id: "built", g: "serious", n: "As built", add: [], drop: [], quip: "The tower as it stands." },
@@ -285,9 +309,9 @@
     { id: "cgd34", g: "cgd", n: "Option 3 plus the banks", add: ["staff", "loans", "income", "third", "impact", "absorb", "growthp", "rescis", "mdbco"], drop: [], quip: "CGD's suggested pairing: a stronger MCC with more money through the development banks." },
     { id: "cgd5", g: "cgd", n: "Option 5: one development agency", add: ["newagency", "loans", "income", "absorb", "growthp"], drop: [], quip: "Every tool under one roof. The roof is new." },
     { id: "cgd5s", g: "cgd", n: "Option 5, smaller: merge with DFC", add: ["merge", "loans", "income"], drop: [], quip: "CGD's less ambitious route to one agency." },
-    { id: "cgd1", g: "cgd", n: "Option 1: State's aid chief on the board", add: ["depsec"], drop: [], quip: "Aid stays at State. MCC gets a senior State voice at the table." },
+    { id: "cgd1", g: "cgd", n: "Option 1: an aid deputy at State", add: ["depsec"], drop: [], quip: "Aid stays at State, and one senior official represents State on both boards." },
     // PLACEHOLDER for a future TNFA package. Not TNFA's approach: assembled from unreviewed internal drafts to test the idea.
-    { id: "tnfa", g: "tnfa", n: "Placeholder: a TNFA-style package", ph: true, add: ["onramp", "txfac", "coinv", "egda", "income", "third", "staff"], drop: [],
+    { id: "tnfa", g: "tnfa", n: "Placeholder: a TNFA-style package", ph: true, add: ["egda", "onramp", "coinv", "budget", "staff", "priv", "dfcrep", "pff"], drop: [],
       quip: "A placeholder, not a TNFA proposal. TNFA has not reviewed or endorsed any of it." },
     { id: "bagel", g: "fun", n: "Everything bagel", add: "ALL", drop: [], skip: ["merge", "newagency", "bureau", "noclock", "disc"], quip: "Everyone got their topping. Nobody can taste the bagel." },
     { id: "tree", g: "fun", n: "Christmas tree", add: ["earmark", "sector", "safeg", "brand", "buyam", "local", "rct", "bonus", "cofin"], drop: [], quip: "Every office hung an ornament. The branches are starting to bend." },
@@ -324,8 +348,11 @@
     mdbco: [st("err", 0.5, "a second appraisal from the bank")],
     onramp: [st("diag", 1, "the diagnosis is done before the compact clock starts"), st("clock", 0.5, "preparation no longer eats the compact term"), st("inc", 0.5, "more countries see a path to a compact")],
     txfac: [st("dfc", 1, "it clears the bottleneck so DFC can finance"), st("priv", 1, "investors see a faster path")],
-    coinv: [st("own", 1, "a partner paying a large share owns the result")],
-    egda: [st("diag", 0.5, "more analysts and shared data across agencies"), st("dfc", 0.5, "DFC deals start from a shared diagnosis")]
+    coinv: [st("own", 1, "a partner paying a share owns the result")],
+    egda: [st("diag", 0.5, "more analysts and shared data across agencies"), st("dfc", 0.5, "DFC deals start from a shared diagnosis")],
+    budget: [st("inc", 1, "a bigger prize, more reason to reform")],
+    dfcrep: [st("diag", 0.5, "stalled deals are evidence of what binds")],
+    pff: [st("diag", 1, "pioneers show which constraints bind"), st("dfc", 0.5, "firms that make it become DFC deals")]
   };
   // Published sources. A block or preset lists the ones it rests on; blocks tagged Illustrative or My read have none.
   var SOURCES = {
@@ -383,7 +410,7 @@
     { id: "usgain", kind: "demand", job: "show what the US gets", n: "Show what the US gets", q: "A committee wants to see American firms, jobs or supply chains in the results.",
       carriers: ["priv", "dfc", "usroi", "brand", "bonus", "min", "buyam"], need: 2, auds: ["approp", "gop"] },
     { id: "scale", kind: "demand", job: "do much more", n: "Do much more", q: "The administration asks MCC to reach twice as many countries and people.",
-      carriers: ["staff", "loans", "mdbco", "growthp", "newagency", "income", "third", "onramp"], need: 2, auds: ["omb"] }
+      carriers: ["staff", "budget", "loans", "mdbco", "growthp", "newagency", "income", "third", "onramp"], need: 2, auds: ["omb"] }
   ];
   var D = { AUD: AUD, CATS: CATS, BLOCKS: BLOCKS, PRESETS: PRESETS, CHALLENGES: CHALLENGES, TESTS: TESTS, SOURCES: SOURCES, SLACK: 6 };
   export default D;
