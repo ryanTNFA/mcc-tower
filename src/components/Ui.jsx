@@ -57,18 +57,22 @@ function useDismiss(open, close, ref) {
 }
 
 // A dropdown of presets.
-export function Menu({ label, items, active, onPick }) {
+export function Menu({ label, note, items, active, onPick }) {
   const [open, setOpen] = useState(false);
+  const [flip, setFlip] = useState(false);
   const ref = useRef(null);
   useDismiss(open, () => setOpen(false), ref);
   const cur = items.some(p => p.id === active);
+  // Open leftward when a menu sits too near the right edge for the popup to fit.
+  const toggle = () => { if (!open && ref.current) setFlip(ref.current.getBoundingClientRect().left + 340 > window.innerWidth); setOpen(!open); };
   return (
     <div className="menu" ref={ref}>
-      <button className={"pill" + (cur ? " on" : "")} aria-expanded={open} aria-haspopup="menu" onClick={() => setOpen(!open)}>
+      <button className={"pill" + (cur ? " on" : "")} aria-expanded={open} aria-haspopup="menu" onClick={toggle}>
         {label} <span aria-hidden="true">▾</span>
       </button>
       {open && (
-        <div className="menu-pop" role="menu">
+        <div className={"menu-pop" + (flip ? " flip" : "")} role="menu">
+          {note && <p className="menu-note">{note}</p>}
           {items.map(p => (
             <button key={p.id} role="menuitem" className={"menu-item" + (p.id === active ? " on" : "")} onClick={() => { onPick(p); setOpen(false); }}>
               <b>{p.n}</b><span>{p.quip}</span>

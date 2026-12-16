@@ -31,9 +31,10 @@ assert(metAsBuilt <= demands.length - 3, "the tower as built should fall short o
 demands.forEach(t => { const r = M.evaluate(D, def.concat(t.carriers.filter(c => !def.includes(c)).slice(0, t.need))); assert(M.runTest(D, r, t).ok, t.id + " should be reachable"); });
 
 // --- adding blocks is not punished by default ---
-// a block that leans on nothing in the tower leaves every block at least solid
+// a block that leans on nothing in the tower leaves every block at least as strong as it was
+// (the tower as built has one weak spot of its own: no-year money leans on the statute)
 D.BLOCKS.filter(b => !b.on && !b.strains.some(s => s.on !== false && def.includes(s.t)) && b.needs.every(n => def.includes(n))).forEach(b => {
-  const r = M.evaluate(D, def.concat(b.id)); def.forEach(id => assert(r.str[id] >= 0.99, b.id + " weakened " + id));
+  const r = M.evaluate(D, def.concat(b.id)); def.forEach(id => assert(r.str[id] >= Math.min(1, r0.str[id]) - 0.01, b.id + " weakened " + id));
 });
 // a few additions fit inside the tower's capacity
 assert.equal(M.evaluate(D, def.concat(["cofin", "field", "priv"])).dil, 1);

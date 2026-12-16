@@ -11,13 +11,15 @@ const BY = M.byId(D);
 const DEF = M.defaults(D);
 const ORIG = JSON.stringify(D.BLOCKS.map(b => ({ id: b.id, a: b.a, rig: b.rig, want: b.want, gate: b.gate, wt: b.wt })));
 
-// The build lives in the URL, so a link shares it: #b=block.ids&t=tolerances
+// The build lives in the URL, so a link shares it: #b=block.ids&t=tolerances&v=2
+// Links without v=2 predate no-year money joining the tower as built, so they get it back.
 function readHash() {
   const out = { on: DEF, tol: { funding: 1, leverage: 1, evidence: 1, speed: 1 } };
   const h = location.hash.slice(1);
   if (!h) return out;
   const p = new URLSearchParams(h);
   if (p.get("b")) out.on = p.get("b").split(".").filter(i => BY[i]);
+  if (p.get("b") && p.get("v") !== "2" && !out.on.includes("noyear")) out.on = out.on.concat("noyear");
   if (p.get("t")) { const t = p.get("t").split("").map(Number); DIALS.forEach((d, i) => { if (t[i] >= 0 && t[i] <= 2) out.tol[d[0]] = t[i]; }); }
   return out;
 }
@@ -64,7 +66,7 @@ export default function App() {
     window.addEventListener("hashchange", f);
     return () => window.removeEventListener("hashchange", f);
   }, []);
-  useEffect(() => { try { history.replaceState(null, "", "#b=" + on.join(".") + "&t=" + DIALS.map(d => tol[d[0]]).join("")); } catch (e) { /* ignore */ } }, [on, tol]);
+  useEffect(() => { try { history.replaceState(null, "", "#b=" + on.join(".") + "&t=" + DIALS.map(d => tol[d[0]]).join("") + "&v=2"); } catch (e) { /* ignore */ } }, [on, tol]);
   useEffect(() => {
     const ch = M.challenges(D, r, tol);
     setWon(w => { const n = { ...w }; let any = false; Object.keys(ch).forEach(id => { if (ch[id] && !n[id]) { n[id] = true; any = true; } }); return any ? n : w; });
@@ -100,7 +102,8 @@ export default function App() {
         </div>
         <nav className="menus" aria-label="Presets">
           <Menu label="Start from" items={group("serious")} active={active && active.id} onPick={loadPreset} />
-          <Menu label="CGD's options" items={group("cgd")} active={active && active.id} onPick={loadPreset} />
+          <Menu label="Options CGD lists" note="CGD's paper sets out five options that others have floated for what comes after USAID. It summarizes them and does not back any one." items={group("cgd")} active={active && active.id} onPick={loadPreset} />
+          <Menu label="Fuse's proposal" note="Fuse argues for this vision in By Design (December 2026). These presets show the parts that touch MCC." items={group("fuse")} active={active && active.id} onPick={loadPreset} />
           <Menu label="Cautionary tales" items={group("fun")} active={active && active.id} onPick={loadPreset} />
           {group("tnfa").map(p => <button key={p.id} className={"pill" + (active && active.id === p.id ? " on" : "")} title={p.quip} onClick={() => loadPreset(p)}>{p.n}</button>)}
         </nav>
@@ -123,7 +126,7 @@ export default function App() {
             <h2>{v.title}</h2>
             <p>{v.line}{touched && !same && <> <Cta soft>Why</Cta></>}</p>
             {active && active.id !== "built" && <p className="quip">{active.quip}</p>}
-            {near && <p className="near">Closest proposal: {near.p.n}. Both add {near.shared.map(i => BY[i].n.toLowerCase()).join(", ")}.</p>}
+            {near && <p className="near">Closest proposal: {near.p.n}. Both add {near.shared.map(i => BY[i].n.split(" ").map(w => /^[A-Z]{2,}/.test(w) ? w : w.toLowerCase()).join(" ")).join(", ")}.</p>}
             {active && active.src.length > 0 && <Sources D={D} ids={active.src} />}
           </div>
           <Tower D={D} BY={BY} r={r} on={on} focus={focus} sel={sel} test={test} allLinks={allLinks}
@@ -168,7 +171,7 @@ export default function App() {
             <li>Words, not numbers, compare your build with MCC as built: up a lot, down a little, and so on.</li>
           </ul>
           <h3>Sources and judgment</h3>
-          <p>Audience, rigor, leverage, load, strain and support scores are the author's judgment and will differ by country and by year. Blocks tagged Cited or Proposed rest on published sources listed in the note; blocks tagged CGD, 2026 come from CGD's <a href="https://www.cgdev.org/publication/defining-post-usaid-era-five-options-what-comes-next" target="_blank" rel="noopener">five options paper</a>. Blocks tagged Placeholder, and the placeholder TNFA-style package, are not TNFA proposals: they were put together from unreviewed internal drafts to test the idea, and TNFA has not reviewed or endorsed them. The author works at TNFA. Blocks tagged Illustrative or My read do not rest on a source.</p>
+          <p>Audience, rigor, leverage, load, strain and support scores are the author's judgment and will differ by country and by year. Blocks tagged Cited or Proposed rest on published sources listed in the note. Blocks tagged Listed by CGD come from CGD's <a href="https://www.cgdev.org/publication/defining-post-usaid-era-five-options-what-comes-next" target="_blank" rel="noopener">five options paper</a>, which summarizes options others have floated without backing them. Blocks tagged Proposed (Fuse, 2026) come from Fuse's <a href="https://www.fusedev.org/assets/By-Design-Fuse-December-2026.pdf" target="_blank" rel="noopener">By Design</a>, which argues for its own vision. Blocks tagged Placeholder, and the placeholder TNFA-style package, are not TNFA proposals: they were put together from unreviewed internal drafts to test the idea, and TNFA has not reviewed or endorsed them. The author works at TNFA. Blocks tagged Illustrative or My read do not rest on a source.</p>
           <h3>Proposals and research cited</h3>
           <ul className="srcs">
             {Object.entries(D.SOURCES).map(([k, s]) => <li key={k}><a href={s.url} target="_blank" rel="noopener">{s.n}</a></li>)}

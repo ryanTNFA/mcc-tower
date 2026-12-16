@@ -91,6 +91,12 @@
     b("usroi", "US-return metric", "beside the ERR", "state", 0, [0,3,2,3,1,0,3,0], -1, 0, 1, 1,
       { one: 1, strains: [st("err", 1, "two hurdles, and the second can outvote the first")] },
       "A measure of return to the US (firm access, supply chains, leverage) next to the economic rate of return.", "Proposed (CSIS, 2025)"),
+    // Fuse (ch. 6, p. 199): a plan with DFC and EXIM for the investment each road or line is meant to unlock.
+    // Dem +1: public works that draw private money. GOP +2: American finance follows. OMB +1: more from each project.
+    // State +2: a fuller package to offer. Approp +1: results they can point to. Partners +1: investment after the build.
+    // US business +3: a clear path in. Power brokers +1: bigger deals down the line.
+    b("fplan", "Investment plan with DFC and EXIM", "what each road or line unlocks", "state", 0, [1,2,1,2,1,1,3,1], 0, 1, 0, 1, {},
+      "Each compact road, port or power line comes with a plan, agreed with DFC and EXIM, for the private investment it is meant to unlock. The constraints analysis still chooses the project.", "Proposed (Fuse, 2026)"),
     // ---- procurement ----
     b("buyam", "Strict Buy American", "tied procurement", "proc", 0, [-1,3,1,1,2,-2,3,-1], -2, 0, 0, 1,
       { spd: -1, one: 2, strains: [st("err", 1, "higher costs lower project returns"), st("own", 1, "partner loses say over who builds")] },
@@ -119,7 +125,16 @@
       "Appropriations language directing money to named sectors.", "Illustrative"),
     b("income", "Wider income eligibility", "upper-middle-income partners", "sel", 0, [0,2,0,3,1,1,2,2], 0, 2, 1, 2,
       { strains: [st("sel", 0.5, "peer groups get broader")] },
-      "Raising the income ceiling so upper-middle-income countries can compete. CGD reports Congress recently authorized this; it is not yet how MCC works.", "Proposed (CGD, 2026)"),
+      "Raising the income ceiling so upper-middle-income countries can compete. CGD reports Congress recently authorized this; it is not yet how MCC works.", "Listed by CGD (2026)"),
+    // Fuse (ch. 6, p. 198-199): foreign-policy criteria choose among countries that pass, never in place of the scorecard;
+    // American returns belong in compact design, not selection.
+    // Dem 0: keeps the scorecard, but lets strategy into the choice. GOP +2: US interests count. OMB +1: a clear rule.
+    // State +2: strategy has a say. Approp +1: an answer to "what's in it for us". Partners 0: passing still comes first.
+    // US business +1: American returns shape designs. Power brokers +1: priority partners get a nudge.
+    b("stratpick", "Strategic choice among passers", "a tiebreak, not a waiver", "sel", 0, [0,2,1,2,1,0,1,1], 0, 1, 2, 0,
+      { needs: ["sel"], nwhy: { sel: "it only chooses among countries that pass the scorecard" },
+        strains: [st("board", 0.25, "selection debates turn to strategy")] },
+      "Foreign-policy criteria, such as the board's America First language, help choose among countries that already pass the scorecard, but never replace it. American returns shape how a compact is designed, not who is selected.", "Proposed (Fuse, 2026)"),
     // ---- conditions ----
     b("unrel", "Unrelated diplomatic conditions", "votes, migration, recognition", "cond", 0, [-1,2,0,3,0,-3,0,-2], -2, 0, 2, 1,
       { spd: -1, goal: 3, one: 1, strains: [st("own", 1.5, "the compact stops being the partner's program"), st("tranche", 0.5, "conditions precedent lose their link to the project")] },
@@ -149,7 +164,7 @@
     // ---- structure ----
     b("merge", "Merger into DFC", "one agency", "struct", 0, [-2,1,2,1,-1,-2,2,-1], -3, 0, 0, 0,
       { strains: [st("grants", 2, "grant money gets scored against returns"), st("diag", 2, "selection follows private demand"), st("sel", 1.5, "DFC works in every developing country"), st("board", 2, "one board, one mission"), st("stat", 1, "the 2003 bargain is reopened")] },
-      "MCC folded into the development finance agency. CGD lists this as the smaller version of its consolidation option.", "Proposed (DFC+ plans, 2025; CGD, 2026)"),
+      "MCC folded into the development finance agency. CGD lists this as the smaller version of its consolidation option.", "Proposed (DFC+ plans, 2025); listed by CGD (2026)"),
     b("bureau", "Direction by a State bureau", "policy control", "struct", 0, [-1,1,1,3,-1,0,0,1], -2, 1, 1, 0,
       { goal: 1, strains: [st("board", 2.5, "decisions move inside the department"), st("sel", 1, "eligibility follows policy"), st("diag", 1, "projects follow policy"), st("eval", 0.5, "less distance from the evaluated")] },
       "Country and project choices directed by a State Department bureau.", "Illustrative"),
@@ -158,10 +173,10 @@
       "One board governs both agencies, which stay separate.", "Proposed (CGD, 2025)"),
     b("loans", "Loans and guarantees", "beside grants", "struct", 0, [0,1,2,1,1,-1,1,1], 1, 1, 1, 2,
       { strains: [st("grants", 1, "pressure to lend where it could grant"), st("lean", 0.5, "a lending shop needs credit staff")] },
-      "Low-interest, long-tenor sovereign loans and loan guarantees for larger projects, mainly for upper-middle-income partners, with grants kept for poorer ones.", "Proposed (CGD, 2025 and 2026)"),
+      "Low-interest, long-tenor sovereign loans and loan guarantees for larger projects, mainly for upper-middle-income partners, with grants kept for poorer ones.", "Listed by CGD (2026)"),
     b("third", "Concurrent or third compacts", "repeat partners", "struct", 0, [1,1,-1,3,0,3,2,3], 0, 3, 1, 2,
       { strains: [st("clock", 1, "the end date stops being an end"), st("inc", 0.5, "incumbents crowd out new qualifiers"), st("lean", 0.5, "more compacts per head")] },
-      "More than two compacts with the same country, or two at once. CGD notes MCC has been reluctant to do this.", "Proposed (CSIS and Atlantic Council, 2025; CGD, 2026)"),
+      "More than two compacts with the same country, or two at once. CGD notes MCC has been reluctant to do this.", "Proposed (CSIS and Atlantic Council, 2025); listed by CGD (2026)"),
     b("noclock", "No fixed clock", "open-ended programs", "struct", 0, [0,-2,-3,1,-2,2,0,2], -1, 2, 0, 1,
       { spd: -1, strains: [st("clock", 3, "there is no end date"), st("tranche", 1, "deadlines lose force")] },
       "Compacts run until the work is done.", "Illustrative"),
@@ -180,9 +195,14 @@
     b("budget", "Bigger compact budget", "new money", "struct", 0, [2,0,-2,2,0,3,2,2], 0, 3, 1, 2,
       { strains: [st("lean", 1, "more money per head")] },
       "More appropriated money for compacts and threshold programs, without an offset. Without more staff, a small agency strains to spend it well.", "Illustrative"),
-    b("thrx", "Thresholds for scorecard misses", "wider ramp", "struct", 0, [1,1,0,3,0,2,1,2], 0, 2, 1, 2,
-      { needs: ["thr"], nwhy: { thr: "it extends the threshold model" }, strains: [st("sel", 1, "money flows without passing"), st("inc", 1, "less reason to qualify")] },
-      "Threshold-style programs for countries well short of the scorecard.", "Illustrative"),
+    // Fuse (By Design, ch. 6, p. 199 and 209): raise the cap on threshold funding and open the program to more of the poorest
+    // and most fragile countries, selected on the direction of reform as well as scores.
+    // Dem +2: reaches the poorest. GOP 0: reform-minded, but money for countries that have not passed. OMB 0: a bigger
+    // capped line. State +3: many more countries to work with. Approp 0: cheap reach, but in fragile places. Partners +2:
+    // a way in. US business 0: small programs. Power brokers +2: money with modest asks.
+    b("thrx", "Wider threshold program", "poorest and most fragile", "struct", 0, [2,0,0,3,0,2,0,2], 0, 2, 1, 2,
+      { needs: ["thr"], nwhy: { thr: "it extends the threshold model" }, strains: [st("sel", 1, "money flows to countries that have not passed"), st("inc", 0.5, "less reason to qualify, though direction of reform still counts")] },
+      "Raise the legal cap on threshold funding and open threshold programs to more of the poorest and most fragile countries, chosen on the direction of their reforms as well as their scores.", "Proposed (Fuse, 2026)"),
 
     // ---- architecture after USAID: blocks drawn from CGD's "Five Options" (Landers, Estes, McGuire, Collinson, Nov 2026) ----
     // Each comment gives the reason for every audience score, in AUD order. Scores are judgment, like every other block.
@@ -195,7 +215,7 @@
     b("impact", "MCC Impact Fund", "proven, discrete buys", "arch", 0, [2,1,2,1,2,1,0,0], 2, 1, 0, 2,
       { trust: 1, needs: ["eval"], nwhy: { eval: "the evidence bar rests on MCC's evaluation function" },
         strains: [st("lean", 1, "a second line of business for a small staff"), st("own", 0.5, "interventions come from the evidence base, not the partner's priorities")] },
-      "An MCC-managed fund for discrete interventions outside compacts, held to a high evidentiary bar.", "Proposed (CGD, 2026)"),
+      "An MCC-managed fund for discrete interventions outside compacts, held to a high evidentiary bar.", "Listed by CGD (2026)"),
 
     // Fold USADF and USTDA into MCC (CGD Option 3).
     // Dem 0: tidier, but USADF's community grants have Democratic champions who fear losing them. GOP +2: fewer agencies.
@@ -204,7 +224,7 @@
     // exporters, but inside MCC it may tilt to compact pipelines. Power brokers +1: more money through one channel.
     b("absorb", "Absorb USADF and USTDA", "fold in small agencies", "arch", 0, [0,2,2,1,-1,1,1,1], -1, 1, 0, 2,
       { strains: [st("lean", 1, "two more programs, each with its own staff and rules"), st("err", 0.5, "small grants and feasibility studies do not fit a returns test"), st("sel", 0.5, "both work in countries that do not pass the scorecard")] },
-      "The US African Development Foundation's small enterprise grants and USTDA's project-preparation grants move into MCC.", "Proposed (CGD, 2026)"),
+      "The US African Development Foundation's small enterprise grants and USTDA's project-preparation grants move into MCC.", "Listed by CGD (2026)"),
 
     // Protection from rescission (CGD Option 3).
     // Dem +3: shields the account from cuts. GOP 0: MCC's Republican backers like stability, fiscal hawks dislike locked
@@ -213,7 +233,7 @@
     // commitment they can bank on.
     b("rescis", "Protection from rescission", "money stays once appropriated", "arch", 0, [3,0,-2,0,-1,3,1,2], 0, 2, 1, 0,
       { trust: 2, needs: ["stat"], nwhy: { stat: "the protection has to be written into the statute" } },
-      "Statutory protection so that appropriated compact funds and unobligated balances cannot be rescinded midstream.", "Proposed (CGD, 2026)"),
+      "Statutory protection so that appropriated compact funds and unobligated balances cannot be rescinded midstream.", "Listed by CGD; proposed by Fuse (2026)"),
 
     // MCC takes over the growth portfolio that moved from USAID to State (CGD Option 3).
     // Dem +1: keeps growth work in a credible agency, though fewer countries qualify. GOP +2: consolidates in an agency
@@ -223,7 +243,7 @@
     b("growthp", "Take over State's growth work", "grant investment and reform", "arch", 0, [1,2,1,-1,1,2,2,2], 1, 3, 2, 3,
       { needs: ["board"], nwhy: { board: "State steers the work through its board seat, so the board has to function" },
         strains: [st("lean", 1.5, "a much bigger portfolio per head"), st("sel", 1, "many of those programs sit in countries that do not pass the scorecard"), st("clock", 0.5, "running programs do not fit a five-year compact")] },
-      "Grant-based public investment and policy reform that moved from USAID to State shift to MCC. State sets direction through its board seat.", "Proposed (CGD, 2026)"),
+      "Grant-based public investment and policy reform that moved from USAID to State shift to MCC. State sets direction through its board seat.", "Listed by CGD (2026)"),
 
     // A Deputy Secretary of State for Foreign Assistance in State's seats on the MCC and DFC boards (CGD Option 1).
     // The Secretary already chairs MCC's board by statute, so this changes who represents State, not whether State is there.
@@ -232,7 +252,7 @@
     // the chair. Approp +1: one person to call. Partners 0, US business 0, power brokers 0: invisible from outside Washington.
     b("depsec", "Aid deputy in State's board seats", "a dedicated senior official", "arch", 0, [1,1,1,2,1,0,0,0], 0, 0, 1, 0,
       { strains: [st("board", 0.5, "one senior voice can steer the room")] },
-      "A new Deputy Secretary of State for Foreign Assistance who represents State on the MCC and DFC boards and is alternate governor at the development banks. The Secretary of State already chairs MCC's board, so this changes who represents State, not whether State has a seat.", "Proposed (CGD, 2026)"),
+      "A new Deputy Secretary of State for Foreign Assistance who represents State on the MCC and DFC boards and is alternate governor at the development banks. The Secretary of State already chairs MCC's board, so this changes who represents State, not whether State has a seat.", "Listed by CGD (2026)"),
 
     // Co-financing development bank projects (CGD Option 4, paired with Option 3).
     // Dem +2: multilateral and cost-effective. GOP -1: skeptical of multilaterals and of losing the US label.
@@ -241,7 +261,7 @@
     // Power brokers +2: larger money behind priority projects.
     b("mdbco", "Co-financing with development banks", "compacts beside World Bank projects", "arch", 0, [2,-1,2,1,0,2,-1,2], 1, 2, 1, 1,
       { spd: -1, trust: 1, strains: [st("own", 0.5, "the bank's pipeline sets the agenda"), st("clock", 0.5, "bank timelines do not match the compact term")] },
-      "Compact money co-finances World Bank or regional development bank projects in sectors of strong US interest.", "Proposed (CGD, 2026)"),
+      "Compact money co-finances World Bank or regional development bank projects in sectors of strong US interest.", "Listed by CGD (2026)"),
 
     // MCC inside a new consolidated development agency (CGD Option 5).
     // Dem +1: one coherent development voice, though the MCC model may blur. GOP -1: a large new agency looks like USAID
@@ -250,7 +270,17 @@
     // and grants in one house. Power brokers +2: bigger, more flexible deals.
     b("newagency", "Part of a new development agency", "JICA or AFD model", "arch", 0, [1,-1,1,-1,-1,2,2,2], -1, 2, 1, 3,
       { spd: -1, cap: 3, strains: [st("board", 2, "MCC's own board is gone"), st("stat", 1.5, "the 2003 Act is replaced"), st("sel", 1, "the scorecard becomes one window among several"), st("lean", 1, "it is part of a large agency")] },
-      "MCC folded, with DFC, USADF, USTDA and State's development functions, into one entity offering grants, compacts, loans and guarantees under a cabinet-level head.", "Proposed (CGD, 2026)"),
+      "MCC folded, with DFC, USADF, USTDA and State's development functions, into one entity offering grants, compacts, loans and guarantees under a cabinet-level head.", "Listed by CGD (2026)"),
+
+    // ---- blocks drawn from Fuse's "By Design" (December 2026), which argues for its own vision ----
+    // A companion fund for pivotal partnerships (ch. 6, p. 208-209). Fuse does not say which agency runs it.
+    // Dem 0: strategy picks the partners, with a lower governance bar. GOP +2: supply chains and rivals. OMB 0: a new
+    // account, but a disciplined method. State +3: a tool for its priority partners. Approp +1: a separate, visible line.
+    // Partners +2: compact-scale money. US business +2: supply-chain projects. Power brokers +2: large deals with leaders.
+    b("pivot", "Pivotal partnership fund", "MCC's method, strategic picks", "arch", 0, [0,2,0,3,1,2,2,2], 1, 2, 1, 1,
+      { needs: ["diag", "err"], nwhy: { diag: "it borrows MCC's published constraints analysis", err: "it borrows MCC's returns test" },
+        strains: [st("lean", 0.5, "MCC's economists are asked to help a second fund")] },
+      "A separately appropriated fund that applies MCC's method (constraints analysis, returns test, co-financing, benchmarks on both sides, published evaluations) to about five lower-income partners chosen for their place in supply chains, at roughly $100 million a year each. Separate money keeps strategic picks out of MCC's own selection. Fuse does not say which agency would run it.", "Proposed (Fuse, 2026)"),
 
     // ---- PLACEHOLDER blocks loosely drawn from internal TNFA drafts. Not reviewed or endorsed by TNFA; not TNFA positions. ----
     // Scored by the same rules as every other block, including what each one leans on. Audience reasons in AUD order.
@@ -309,10 +339,15 @@
     { id: "approp", g: "serious", n: "Appropriator's build", add: ["brand", "cofin", "buyam", "earmark"], drop: [], quip: "If we are paying for it, it will say so on the sign." },
     // CGD's options as they touch MCC. Options 2 (a revived USAID) and the lifesaving-aid agency sit outside MCC.
     { id: "cgd3", g: "cgd", n: "Option 3: MCC as the growth agency", add: ["staff", "loans", "income", "third", "impact", "absorb", "growthp", "rescis"], drop: [], quip: "A bigger budget, more tools and more countries, with the compact disciplines kept." },
-    { id: "cgd34", g: "cgd", n: "Option 3 plus the banks", add: ["staff", "loans", "income", "third", "impact", "absorb", "growthp", "rescis", "mdbco"], drop: [], quip: "CGD's suggested pairing: a stronger MCC with more money through the development banks." },
+    { id: "cgd34", g: "cgd", n: "Option 3 plus the banks", add: ["staff", "loans", "income", "third", "impact", "absorb", "growthp", "rescis", "mdbco"], drop: [], quip: "Option 3 with Option 4's bank co-financing added: a stronger MCC with more money through the development banks." },
     { id: "cgd5", g: "cgd", n: "Option 5: one development agency", add: ["newagency", "loans", "income", "absorb", "growthp"], drop: [], quip: "Every tool under one roof. The roof is new." },
     { id: "cgd5s", g: "cgd", n: "Option 5, smaller: merge with DFC", add: ["merge", "loans", "income"], drop: [], quip: "CGD's less ambitious route to one agency." },
     { id: "cgd1", g: "cgd", n: "Option 1: an aid deputy at State", add: ["depsec"], drop: [], quip: "Aid stays at State, and one senior official represents State on both boards." },
+    // Fuse's "By Design" (December 2026) as it touches MCC. Fuse argues for this vision. Its other asks (DFC reform, an
+    // enabling-functions fund, health compacts, the development banks) sit outside the tower. It leaves the choice between
+    // keeping development at State and a separate agency to a 2027 roadmap, and neither option moves MCC.
+    { id: "fuse1", g: "fuse", n: "Protect and build on MCC", add: ["budget", "rescis", "thrx", "stratpick", "fplan"], drop: [], quip: "Keep choosing on performance, fund MCC above recent levels, stop rescissions, widen the threshold program and plan follow-on investment with DFC and EXIM." },
+    { id: "fuse2", g: "fuse", n: "Plus a pivotal partnership fund", add: ["budget", "rescis", "thrx", "stratpick", "fplan", "pivot"], drop: [], quip: "The same, plus a separate fund that applies MCC's method to a few strategic partners, so strategic picks stay out of MCC's selection." },
     // PLACEHOLDER for a future TNFA package. Not TNFA's approach: assembled from unreviewed internal drafts to test the idea.
     { id: "tnfa", g: "tnfa", n: "Placeholder: a TNFA-style package", ph: true, add: ["egda", "onramp", "coinv", "budget", "staff", "priv", "dfcrep"], drop: [],
       quip: "A placeholder, not a TNFA proposal. TNFA has not reviewed or endorsed any of it." },
@@ -369,18 +404,20 @@
     csis: { n: "Runde, Crespin and Mazzarella, \"Preserve the Dealmaking Capability of the Millennium Challenge Corporation,\" CSIS (2025)", url: "https://www.csis.org/analysis/preserve-dealmaking-capability-millennium-challenge-corporation" },
     ac: { n: "Hruby, \"The Millennium Challenge Corporation could prove essential in the race for critical minerals,\" Atlantic Council (2025)", url: "https://www.atlanticcouncil.org/in-depth-research-reports/issue-brief/the-millennium-challenge-corporation-could-prove-essential-in-the-race-for-critical-minerals-reform-it-dont-shut-it-down/" },
     lee: { n: "Lee, \"Don't merge DFC and MCC. Here's a better idea,\" CGD (2025)", url: "https://www.cgdev.org/blog/dont-merge-dfc-and-mcc-heres-better-idea" },
+    fuse: { n: "Fuse, \"By Design: A Durable U.S. International Development Strategy\" (December 2026)", url: "https://www.fusedev.org/assets/By-Design-Fuse-December-2026.pdf" },
   };
   var BLOCK_SRC = {
     sel: ["rw15", "bird"], own: ["rw15"], diag: ["rw15"], err: ["rw15", "rw10"], clock: ["rw15"], eval: ["rw15"], grants: ["rw15"],
     inc: ["jz", "oig", "pd"], reg: ["rw10"], stat: ["rw15"],
     priv: ["csis"], dip: ["csis"], dfc: ["csis"], min: ["ac"], usroi: ["csis"], bonus: ["ac"], waiver: ["csis"], disc: ["ac"], offtake: ["ac"],
     income: ["cgd5"], merge: ["cgd5", "lee"], cboard: ["lee"], loans: ["cgd5"], third: ["csis", "ac", "cgd5"],
-    impact: ["cgd5"], absorb: ["cgd5"], rescis: ["cgd5"], growthp: ["cgd5"], depsec: ["cgd5"], mdbco: ["cgd5"], newagency: ["cgd5"]
+    impact: ["cgd5"], absorb: ["cgd5"], rescis: ["cgd5", "fuse"], growthp: ["cgd5"], depsec: ["cgd5"], mdbco: ["cgd5"], newagency: ["cgd5"],
+    thrx: ["fuse"], stratpick: ["fuse"], fplan: ["fuse"], pivot: ["fuse"]
   };
   BLOCKS.forEach(function (x) { x.src = BLOCK_SRC[x.id] || []; x.ph = /^Placeholder/.test(x.basis); });
   PRESETS.forEach(function (p) {
     if (p.src) return;
-    p.src = p.g === "cgd" ? ["cgd5"] : p.id === "statecraft" ? ["csis", "ac"] : [];
+    p.src = p.g === "cgd" ? ["cgd5"] : p.g === "fuse" ? ["fuse"] : p.id === "statecraft" ? ["csis", "ac"] : [];
   });
   BLOCKS.forEach(function (x) { x.supports = SUPPORTS[x.id] || []; });
   var CHALLENGES = [
@@ -407,13 +444,13 @@
     { id: "crisis", kind: "demand", job: "get money out fast in a crisis", n: "Money fast in a crisis", q: "A partner is hit by a disaster or a currency crisis and needs help within months.",
       carriers: ["fast", "field", "loans", "growthp", "grants"], need: 2, auds: ["partner"] },
     { id: "rival", kind: "demand", job: "match a rival's offer", n: "Match a rival's offer", q: "Another lender offers the partner a bigger, quicker package.",
-      carriers: ["fast", "dip", "dfc", "priv", "loans", "mdbco", "txfac"], need: 2, auds: ["power"] },
+      carriers: ["fast", "dip", "dfc", "priv", "loans", "mdbco", "txfac", "pivot"], need: 2, auds: ["power"] },
     { id: "grad", kind: "demand", job: "keep partnering as countries grow richer", n: "Partner as countries grow richer", q: "A country that did well grows past the income line for grant compacts, and both sides want to keep building the partnership.",
       carriers: ["income", "loans", "third", "coinv"], need: 2, auds: ["partner"] },
     { id: "usgain", kind: "demand", job: "show what the US gets", n: "Show what the US gets", q: "A committee wants to see American firms, jobs or supply chains in the results.",
-      carriers: ["priv", "dfc", "usroi", "brand", "bonus", "min", "buyam"], need: 2, auds: ["approp", "gop"] },
+      carriers: ["priv", "dfc", "usroi", "brand", "bonus", "min", "buyam", "fplan", "pivot"], need: 2, auds: ["approp", "gop"] },
     { id: "scale", kind: "demand", job: "do much more", n: "Do much more", q: "The administration asks MCC to reach twice as many countries and people.",
-      carriers: ["staff", "budget", "loans", "mdbco", "growthp", "newagency", "income", "third", "onramp"], need: 2, auds: ["omb"] }
+      carriers: ["staff", "budget", "loans", "mdbco", "growthp", "newagency", "income", "third", "onramp", "thrx"], need: 2, auds: ["omb"] }
   ];
   var D = { AUD: AUD, CATS: CATS, BLOCKS: BLOCKS, PRESETS: PRESETS, CHALLENGES: CHALLENGES, TESTS: TESTS, SOURCES: SOURCES, SLACK: 6 };
   export default D;

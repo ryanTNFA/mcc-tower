@@ -33,6 +33,8 @@ h3{font-size:13px;margin:12px 0 6px}
 .pill.on,.pill[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .menu{position:relative}
 .menu-pop{position:absolute;z-index:30;top:calc(100% + 6px);left:0;width:330px;max-width:90vw;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:6px;max-height:70vh;overflow:auto}
+.menu-pop.flip{left:auto;right:0}
+.menu-note{margin:2px 4px 6px;padding:6px 8px;font-size:12.5px;line-height:1.4;color:var(--mut);border-bottom:1px solid var(--line)}
 .menu-item{display:block;width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:7px 9px;cursor:pointer}
 .menu-item:hover,.menu-item:focus-visible{background:var(--bg)}
 .menu-item b{display:block;font-size:13.5px}
