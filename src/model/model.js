@@ -153,7 +153,7 @@ export function verdict(D, r) {
   var def = defaults(D), same = def.length === r.ids.length && def.every(function (i) { return r.on[i]; });
   var all = runAll(D, r), shocks = all.filter(function (x) { return x.test.kind === "shock"; }), dem = all.filter(function (x) { return x.test.kind === "demand"; });
   var held = shocks.filter(function (x) { return x.ok; }).length, met = dem.filter(function (x) { return x.ok; }).length;
-  if (same) return { title: "MCC as built", line: "Built for rigor and staying power. It holds " + held + " of " + shocks.length + " shocks and meets " + met + " of " + dem.length + " newer demands, such as speed, scale and partners that grow richer." };
+  if (same) return { title: "MCC as built", line: "Built for rigor and staying power. It holds " + held + " of " + shocks.length + " shocks and meets " + met + " of " + dem.length + " newer demands, such as scale, matching a rival and partners that grow richer." };
   var hi = 0; r.ratio.forEach(function (x, i) { if (x > r.ratio[hi]) hi = i; });
   var up = r.ratio[hi] > 1.08, H = D.AUD[hi].s, C = costs(r), paid = C.map(function (c) { return c.k; }), top = paid.slice(0, 2), jobs = newJobs(D, r);
   var can = jobs.length ? " Now it can " + (jobs.length > 2 ? "meet " + jobs.length + " new demands" : list(jobs)) + "." : "";

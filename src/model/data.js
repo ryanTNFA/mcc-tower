@@ -344,7 +344,7 @@
     { id: "fuse1", g: "fuse", n: "Protect and build on MCC", add: ["budget", "rescis", "onramp", "stratpick", "fplan"], drop: [], quip: "Keep choosing on performance, fund MCC above recent levels, stop rescissions, widen the threshold program and plan follow-on investment with DFC and EXIM." },
     { id: "fuse2", g: "fuse", n: "Plus a pivotal partnership fund", add: ["budget", "rescis", "onramp", "stratpick", "fplan", "pivot"], drop: [], quip: "The same, plus a separate fund that applies MCC's method to a few strategic partners, so strategic picks stay out of MCC's selection." },
     // PLACEHOLDER for a future TNFA package. Not TNFA's approach: assembled from unreviewed internal drafts to test the idea.
-    { id: "tnfa", g: "tnfa", n: "Placeholder: a TNFA-style package", ph: true, add: ["egda", "onramp", "coinv", "budget", "staff", "priv", "dfcrep"], drop: [],
+    { id: "tnfa", g: "tnfa", n: "Placeholder: a TNFA-style package", ph: true, add: ["egda", "onramp", "coinv", "budget", "staff", "priv", "dfcrep", "dip", "usroi", "third", "field"], drop: [],
       quip: "A placeholder, not a TNFA proposal. TNFA has not reviewed or endorsed any of it." },
     { id: "bagel", g: "fun", n: "Everything bagel", add: "ALL", drop: [], skip: ["merge", "newagency", "bureau", "noclock", "disc"], quip: "Everyone got their topping. Nobody can taste the bagel." },
     { id: "tree", g: "fun", n: "Christmas tree", add: ["earmark", "sector", "safeg", "brand", "buyam", "local", "rct", "bonus", "cofin"], drop: [], quip: "Every office hung an ornament. The branches are starting to bend." },
@@ -436,8 +436,6 @@
       carriers: ["sel", "fid", "tranche", "board"], auds: ["approp", "gop", "dem"] },
     { id: "renege", kind: "shock", n: "Partner reneges", q: "A government walks back its commitments.",
       carriers: ["own", "tranche", "clock", "diag"], auds: ["partner", "power"] },
-    { id: "crisis", kind: "demand", job: "get money out fast in a crisis", n: "Money fast in a crisis", q: "A partner is hit by a disaster or a currency crisis and needs help within months.",
-      carriers: ["fast", "field", "loans", "growthp", "grants"], need: 2, auds: ["partner"] },
     { id: "rival", kind: "demand", job: "match a rival's offer", n: "Match a rival's offer", q: "Another lender offers the partner a bigger, quicker package.",
       carriers: ["fast", "dip", "dfc", "priv", "loans", "mdbco", "txfac", "pivot"], need: 2, auds: ["power"] },
     { id: "grad", kind: "demand", job: "keep partnering as countries grow richer", n: "Partner as countries grow richer", q: "A country that did well grows past the income line for grant compacts, and both sides want to keep building the partnership.",

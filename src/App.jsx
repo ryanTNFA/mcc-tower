@@ -160,7 +160,7 @@ export default function App() {
       {modal === "about" && (
         <Modal title="How this works" onClose={() => setModal(null)}>
           <ol className="points">
-            <li><b>There is no single right MCC.</b> The tower as built holds up well under shocks. It meets few of the newer demands people make of it, such as speed, scale or a visible US return.</li>
+            <li><b>There is no single right MCC.</b> The tower as built holds up well under shocks. It meets few of the newer demands people make of it, such as scale, matching a rival or a visible US return.</li>
             <li><b>Every change is a trade.</b> Some blocks reinforce others and some lean on them. Click any block to see which.</li>
             <li><b>One tool cannot carry every objective.</b> Load on enough jobs and every block does less of each.</li>
           </ol>
