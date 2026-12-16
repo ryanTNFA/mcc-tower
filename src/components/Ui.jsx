@@ -56,8 +56,8 @@ function useDismiss(open, close, ref) {
   }, [open, close, ref]);
 }
 
-// A dropdown of presets.
-export function Menu({ label, note, items, active, onPick }) {
+// A dropdown of presets. With src ({ url, label }), a small link beside the button opens the source itself.
+export function Menu({ label, note, src, items, active, onPick }) {
   const [open, setOpen] = useState(false);
   const [flip, setFlip] = useState(false);
   const ref = useRef(null);
@@ -70,9 +70,10 @@ export function Menu({ label, note, items, active, onPick }) {
       <button className={"pill" + (cur ? " on" : "")} aria-expanded={open} aria-haspopup="menu" onClick={toggle}>
         {label} <span aria-hidden="true">▾</span>
       </button>
+      {src && <a className="menu-src" href={src.url} target="_blank" rel="noopener" title={(note ? note + " " : "") + "Opens " + src.label + "."} aria-label={"Open " + src.label}>i</a>}
       {open && (
         <div className={"menu-pop" + (flip ? " flip" : "")} role="menu">
-          {note && <p className="menu-note">{note}</p>}
+          {note && <p className="menu-note">{note}{src && <> <a href={src.url} target="_blank" rel="noopener">Read {src.label} →</a></>}</p>}
           {items.map(p => (
             <button key={p.id} role="menuitem" className={"menu-item" + (p.id === active ? " on" : "")} onClick={() => { onPick(p); setOpen(false); }}>
               <b>{p.n}</b><span>{p.quip}</span>

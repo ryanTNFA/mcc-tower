@@ -31,7 +31,9 @@ h3{font-size:13px;margin:12px 0 6px}
 .pill{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 12px;cursor:pointer;font-size:13px;white-space:nowrap}
 .pill:hover{border-color:var(--fg)}
 .pill.on,.pill[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-.menu{position:relative}
+.menu{position:relative;display:inline-flex;align-items:center;gap:3px}
+.menu-src{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--mut);font:italic 600 11px/1 Georgia,serif;text-decoration:none}
+.menu-src:hover,.menu-src:focus-visible{color:var(--fg);border-color:var(--mut)}
 .menu-pop{position:absolute;z-index:30;top:calc(100% + 6px);left:0;width:330px;max-width:90vw;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:6px;max-height:70vh;overflow:auto}
 .menu-pop.flip{left:auto;right:0}
 .menu-note{margin:2px 4px 6px;padding:6px 8px;font-size:12.5px;line-height:1.4;color:var(--mut);border-bottom:1px solid var(--line)}

@@ -195,14 +195,18 @@
     b("budget", "Bigger compact budget", "new money", "struct", 0, [2,0,-2,2,0,3,2,2], 0, 3, 1, 2,
       { strains: [st("lean", 1, "more money per head")] },
       "More appropriated money for compacts and threshold programs, without an offset. Without more staff, a small agency strains to spend it well.", "Illustrative"),
-    // Fuse (By Design, ch. 6, p. 199 and 209): raise the cap on threshold funding and open the program to more of the poorest
-    // and most fragile countries, selected on the direction of reform as well as scores.
-    // Dem +2: reaches the poorest. GOP 0: reform-minded, but money for countries that have not passed. OMB 0: a bigger
-    // capped line. State +3: many more countries to work with. Approp 0: cheap reach, but in fragile places. Partners +2:
-    // a way in. US business 0: small programs. Power brokers +2: money with modest asks.
-    b("thrx", "Wider threshold program", "poorest and most fragile", "struct", 0, [2,0,0,3,0,2,0,2], 0, 2, 1, 2,
-      { needs: ["thr"], nwhy: { thr: "it extends the threshold model" }, strains: [st("sel", 1, "money flows to countries that have not passed"), st("inc", 0.5, "less reason to qualify, though direction of reform still counts")] },
-      "Raise the legal cap on threshold funding and open threshold programs to more of the poorest and most fragile countries, chosen on the direction of their reforms as well as their scores.", "Proposed (Fuse, 2026)"),
+    // Threshold programs at scale as the on-ramp to a compact. Fuse (By Design, ch. 6, p. 199 and 209) calls the threshold
+    // program the on-ramp and proposes raising its legal cap and opening it to more of the poorest and most fragile
+    // countries, chosen on the direction of reform as well as scores. The same idea appears in unreviewed TNFA drafts as
+    // a way to do the diagnosis and project preparation before the compact clock starts.
+    // Dem +2: more reformers in play, the poorest included. GOP +1: reform before money, but more programs. OMB 0: small
+    // tickets, but a higher cap and many of them. State +3: many more countries to work with. Approp 0: cheap reach, but
+    // in fragile places, and they have rescinded MCC money. Partners +3: a visible path in. US business +1: prepared
+    // projects for later compacts. Power brokers +1: modest money with reform asks attached.
+    b("onramp", "Threshold on-ramp at scale", "more countries, diagnosis first", "struct", 0, [2,1,0,3,0,3,1,1], 1, 2, 1, 2,
+      { needs: ["thr", "diag"], nwhy: { thr: "it scales the existing threshold authority", diag: "the on-ramp is where the constraints analysis gets done" },
+        strains: [st("lean", 1, "dozens more small programs for a small staff"), st("sel", 1, "money flows to countries that have not passed")] },
+      "Raise the legal cap on threshold funding and run many more threshold programs, for countries near the scorecard line and for more of the poorest and most fragile, chosen on the direction of their reforms as well as their scores. The threshold program becomes the on-ramp: diagnosis, reform groundwork and project preparation happen before any compact clock starts.", "Proposed (Fuse, 2026)"),
 
     // ---- architecture after USAID: blocks drawn from CGD's "Five Options" (Landers, Estes, McGuire, Collinson, Nov 2026) ----
     // Each comment gives the reason for every audience score, in AUD order. Scores are judgment, like every other block.
@@ -285,15 +289,6 @@
     // ---- PLACEHOLDER blocks loosely drawn from internal TNFA drafts. Not reviewed or endorsed by TNFA; not TNFA positions. ----
     // Scored by the same rules as every other block, including what each one leans on. Audience reasons in AUD order.
 
-    // Threshold programs at scale as the on-ramp to a compact, read under existing authority to reach near-misses.
-    // Dem +2: more reformers in play, diagnosis first. GOP +1: reform before money, but more programs. OMB +1: small
-    // tickets (about $35M each), but many of them. State +2: more countries to work with, near-misses included.
-    // Approp +1: cheap reach, though they have rescinded MCC money. Partners +3: a visible path in. US business +1:
-    // prepared projects for later compacts. Power brokers +1: modest money with reform asks attached.
-    b("onramp", "Threshold on-ramp at scale", "diagnose and prepare first", "struct", 0, [2,1,1,2,1,3,1,1], 2, 2, 1, 2,
-      { needs: ["thr", "diag"], nwhy: { thr: "it scales the existing threshold authority", diag: "the on-ramp is where the constraints analysis gets done" },
-        strains: [st("lean", 1, "dozens more small programs for a small staff"), st("sel", 0.5, "near-misses get money before they pass")] },
-      "Many more threshold programs, including for countries one indicator short, doing the diagnosis, reform groundwork and project preparation before the compact clock starts.", "Placeholder, not a TNFA position"),
 
     // A fast facility that clears specific bottlenecks on deals DFC or private investors would otherwise finance.
     // Dem 0: deal-driven, though aimed at growth. GOP +2: speed and deals. OMB +1: small and quick, but new authority.
@@ -346,8 +341,8 @@
     // Fuse's "By Design" (December 2026) as it touches MCC. Fuse argues for this vision. Its other asks (DFC reform, an
     // enabling-functions fund, health compacts, the development banks) sit outside the tower. It leaves the choice between
     // keeping development at State and a separate agency to a 2027 roadmap, and neither option moves MCC.
-    { id: "fuse1", g: "fuse", n: "Protect and build on MCC", add: ["budget", "rescis", "thrx", "stratpick", "fplan"], drop: [], quip: "Keep choosing on performance, fund MCC above recent levels, stop rescissions, widen the threshold program and plan follow-on investment with DFC and EXIM." },
-    { id: "fuse2", g: "fuse", n: "Plus a pivotal partnership fund", add: ["budget", "rescis", "thrx", "stratpick", "fplan", "pivot"], drop: [], quip: "The same, plus a separate fund that applies MCC's method to a few strategic partners, so strategic picks stay out of MCC's selection." },
+    { id: "fuse1", g: "fuse", n: "Protect and build on MCC", add: ["budget", "rescis", "onramp", "stratpick", "fplan"], drop: [], quip: "Keep choosing on performance, fund MCC above recent levels, stop rescissions, widen the threshold program and plan follow-on investment with DFC and EXIM." },
+    { id: "fuse2", g: "fuse", n: "Plus a pivotal partnership fund", add: ["budget", "rescis", "onramp", "stratpick", "fplan", "pivot"], drop: [], quip: "The same, plus a separate fund that applies MCC's method to a few strategic partners, so strategic picks stay out of MCC's selection." },
     // PLACEHOLDER for a future TNFA package. Not TNFA's approach: assembled from unreviewed internal drafts to test the idea.
     { id: "tnfa", g: "tnfa", n: "Placeholder: a TNFA-style package", ph: true, add: ["egda", "onramp", "coinv", "budget", "staff", "priv", "dfcrep"], drop: [],
       quip: "A placeholder, not a TNFA proposal. TNFA has not reviewed or endorsed any of it." },
@@ -412,7 +407,7 @@
     priv: ["csis"], dip: ["csis"], dfc: ["csis"], min: ["ac"], usroi: ["csis"], bonus: ["ac"], waiver: ["csis"], disc: ["ac"], offtake: ["ac"],
     income: ["cgd5"], merge: ["cgd5", "lee"], cboard: ["lee"], loans: ["cgd5"], third: ["csis", "ac", "cgd5"],
     impact: ["cgd5"], absorb: ["cgd5"], rescis: ["cgd5", "fuse"], growthp: ["cgd5"], depsec: ["cgd5"], mdbco: ["cgd5"], newagency: ["cgd5"],
-    thrx: ["fuse"], stratpick: ["fuse"], fplan: ["fuse"], pivot: ["fuse"]
+    onramp: ["fuse"], stratpick: ["fuse"], fplan: ["fuse"], pivot: ["fuse"]
   };
   BLOCKS.forEach(function (x) { x.src = BLOCK_SRC[x.id] || []; x.ph = /^Placeholder/.test(x.basis); });
   PRESETS.forEach(function (p) {
@@ -450,7 +445,7 @@
     { id: "usgain", kind: "demand", job: "show what the US gets", n: "Show what the US gets", q: "A committee wants to see American firms, jobs or supply chains in the results.",
       carriers: ["priv", "dfc", "usroi", "brand", "bonus", "min", "buyam", "fplan", "pivot"], need: 2, auds: ["approp", "gop"] },
     { id: "scale", kind: "demand", job: "do much more", n: "Do much more", q: "The administration asks MCC to reach twice as many countries and people.",
-      carriers: ["staff", "budget", "loans", "mdbco", "growthp", "newagency", "income", "third", "onramp", "thrx"], need: 2, auds: ["omb"] }
+      carriers: ["staff", "budget", "loans", "mdbco", "growthp", "newagency", "income", "third", "onramp"], need: 2, auds: ["omb"] }
   ];
   var D = { AUD: AUD, CATS: CATS, BLOCKS: BLOCKS, PRESETS: PRESETS, CHALLENGES: CHALLENGES, TESTS: TESTS, SOURCES: SOURCES, SLACK: 6 };
   export default D;

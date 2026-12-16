@@ -18,7 +18,8 @@ function readHash() {
   const h = location.hash.slice(1);
   if (!h) return out;
   const p = new URLSearchParams(h);
-  if (p.get("b")) out.on = p.get("b").split(".").filter(i => BY[i]);
+  const RENAMED = { thrx: "onramp" }; // retired block ids and the block that replaced them
+  if (p.get("b")) out.on = [...new Set(p.get("b").split(".").map(i => RENAMED[i] || i))].filter(i => BY[i]);
   if (p.get("b") && p.get("v") !== "2" && !out.on.includes("noyear")) out.on = out.on.concat("noyear");
   if (p.get("t")) { const t = p.get("t").split("").map(Number); DIALS.forEach((d, i) => { if (t[i] >= 0 && t[i] <= 2) out.tol[d[0]] = t[i]; }); }
   return out;
@@ -102,8 +103,8 @@ export default function App() {
         </div>
         <nav className="menus" aria-label="Presets">
           <Menu label="Start from" items={group("serious")} active={active && active.id} onPick={loadPreset} />
-          <Menu label="Options CGD lists" note="CGD's paper sets out five options that others have floated for what comes after USAID. It summarizes them and does not back any one." items={group("cgd")} active={active && active.id} onPick={loadPreset} />
-          <Menu label="Fuse's proposal" note="Fuse argues for this vision in By Design (December 2026). These presets show the parts that touch MCC." items={group("fuse")} active={active && active.id} onPick={loadPreset} />
+          <Menu label="Options CGD lists" note="CGD's paper sets out five options that others have floated for what comes after USAID. It summarizes them and does not back any one." src={{ url: D.SOURCES.cgd5.url, label: "CGD's paper" }} items={group("cgd")} active={active && active.id} onPick={loadPreset} />
+          <Menu label="Fuse's proposal" note="Fuse argues for this vision in By Design (December 2026). These presets show the parts that touch MCC." src={{ url: "https://www.fusedev.org/publications/", label: "Fuse's report" }} items={group("fuse")} active={active && active.id} onPick={loadPreset} />
           <Menu label="Cautionary tales" items={group("fun")} active={active && active.id} onPick={loadPreset} />
           {group("tnfa").map(p => <button key={p.id} className={"pill" + (active && active.id === p.id ? " on" : "")} title={p.quip} onClick={() => loadPreset(p)}>{p.n}</button>)}
         </nav>
