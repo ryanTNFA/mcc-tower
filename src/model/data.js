@@ -36,16 +36,23 @@
     b("err", "Returns hurdle (ERR)", "cost-benefit screen", "core", 1, [2,3,3,1,3,1,1,1], 3, 1, 3, 2, { spd: -1, trust: 1, needs: ["diag"],
         nwhy: { diag: "without the constraints analysis the screen only filters a shopping list" } },
       "Projects must be expected to raise local incomes by more than they cost. The hurdle has not always bound in practice.", "Cited"),
-    b("clock", "Hard compact clock", "fixed term", "core", 2, [1,3,3,2,3,1,2,1], 2, 1, 3, 1, { spd: 1, trust: 2 },
+    b("clock", "Hard compact clock", "fixed term", "core", 2, [1,3,3,2,3,1,2,1], 2, 1, 3, 1,
+      { spd: 1, trust: 2, needs: ["noyear"], nwhy: { noyear: "a five-year term only holds if the whole compact is paid for at signing" } },
       "Fixed start and end dates. Follow-on money depends on performance.", "Cited"),
     b("eval", "Independent evaluation", "public data", "core", 2, [3,3,3,1,3,1,1,0], 3, 0, 1, 2, { trust: 2 },
       "Most programs independently evaluated, with data and results published.", "Cited"),
     b("grants", "Flexible grants", "untied, not loans", "mech", 2, [2,1,1,3,1,3,3,3], 1, 3, 1, 1,
       { needs: ["err", "tranche"], nwhy: { err: "appropriators accept untied money because projects pass a returns test", tranche: "untied money is safer when it is released against milestones" } },
       "Grant capital that can fund feasibility work, policy reform and public infrastructure.", "Cited"),
-    b("board", "Board and independence", "statutory standing", "pol", 2, [2,2,1,1,2,1,1,1], 2, 1, 2, 1,
-      { trust: 1, needs: ["stat"], nwhy: { stat: "its standing comes from the statute" } },
-      "An independent agency with a board that includes outside members and decides eligibility.", "My read"),
+    // Appropriations that do not expire at the end of the fiscal year. Dem +2: development money that survives annual
+    // fights. GOP +1: steady funding for a model they back. OMB -1: balances sit outside annual control and invite
+    // rescission proposals. State +1: money can wait for the right partner. Approp 0: whole compacts get funded at once,
+    // but the balances are a tempting offset. Partners +3: the money promised is the money delivered. US business +1:
+    // steadier contracts. Power brokers +2: a commitment they can bank on.
+    b("noyear", "No-year money", "funds don't expire", "mech", 2, [2,1,-1,1,0,3,1,2], 2, 2, 1, 0,
+      { trust: 1, needs: ["stat"], nwhy: { stat: "the money's availability is set in each year's appropriation" },
+        strains: [st("stat", 0.5, "unspent balances become a tempting offset in appropriations fights")] },
+      "Money appropriated to MCC stays available until spent, so a whole compact can be paid for when it is signed instead of year by year, and no one rushes to spend before a deadline. The same unspent balances make the account a target for rescissions.", "My read"),
     b("tranche", "Tranched disbursement", "conditions precedent", "mech", 3, [2,3,3,2,3,1,1,1], 3, 1, 3, 1,
       { spd: -1, trust: 1, needs: ["clock", "fid"], nwhy: { clock: "milestones only bind inside a fixed term", fid: "the fiscal agent is who actually releases and holds the money" } },
       "Money released against conditions and milestones. It can be suspended.", "My read"),
@@ -65,6 +72,9 @@
     b("stat", "Bipartisan statute", "2003 Act, appropriations", "pol", 4, [3,2,1,1,3,2,1,2], 2, 2, 0, 0,
       { trust: 1, needs: ["eval"], nwhy: { eval: "bipartisan support rests on public evidence that the money worked" } },
       "Created and sustained across administrations.", "Cited"),
+    b("board", "Board and independence", "statutory standing", "pol", 4, [2,2,1,1,2,1,1,1], 2, 1, 2, 1,
+      { trust: 1, needs: ["stat"], nwhy: { stat: "its standing comes from the statute" } },
+      "An independent agency with a board that includes outside members and decides eligibility.", "My read"),
 
     // ---- the bench: statecraft and commerce ----
     b("priv", "Private-sector pull", "bankable infrastructure", "state", 0, [1,3,2,3,2,2,3,2], 1, 2, 1, 1, {},
@@ -289,14 +299,7 @@
     // Partners 0: an internal US report. US business +2: their blockers get heard. Power brokers 0: invisible to them.
     b("dfcrep", "DFC constraints report", "what would get deals done", "state", 0, [1,2,1,1,1,0,2,0], 1, 0, 0, 1,
       { strains: [st("diag", 0.25, "a deal's blocker is not always the economy's binding constraint")] },
-      "Each year DFC reports, country by country, the constraints most likely to get deals over the line. MCC weighs the report in its constraints analysis. No joint pipeline or forced coordination.", "Placeholder, not a TNFA position"),
-
-    // A fund for pioneer firms, paid for and run from State at arm's length. It sits outside MCC and puts no load on it.
-    // Dem +1: firms and jobs in poor countries. GOP +1: private-sector led. OMB -1: new money, and most bets fail.
-    // State +2: a growth tool State controls. Approp -1: failures will be visible. Partners +2: new industries.
-    // US business +2: co-investment openings. Power brokers +1: money for firms, some of them connected.
-    b("pff", "Pioneer Firms Fund at State", "economic discovery", "arch", 0, [1,1,-1,2,-1,2,2,1], 0, 1, 0, 0, {},
-      "A State-funded vehicle, run at arm's length, that backs the first firms to try a new product or industry in a partner country. Discovery means many failures, so it would not pass MCC's returns hurdle or fit a compact clock. It sits outside MCC.", "Placeholder, not a TNFA position")
+      "Each year DFC reports, country by country, the constraints most likely to get deals over the line. MCC weighs the report in its constraints analysis. No joint pipeline or forced coordination.", "Placeholder, not a TNFA position")
   ];
   var PRESETS = [
     { id: "built", g: "serious", n: "As built", add: [], drop: [], quip: "The tower as it stands." },
@@ -311,7 +314,7 @@
     { id: "cgd5s", g: "cgd", n: "Option 5, smaller: merge with DFC", add: ["merge", "loans", "income"], drop: [], quip: "CGD's less ambitious route to one agency." },
     { id: "cgd1", g: "cgd", n: "Option 1: an aid deputy at State", add: ["depsec"], drop: [], quip: "Aid stays at State, and one senior official represents State on both boards." },
     // PLACEHOLDER for a future TNFA package. Not TNFA's approach: assembled from unreviewed internal drafts to test the idea.
-    { id: "tnfa", g: "tnfa", n: "Placeholder: a TNFA-style package", ph: true, add: ["egda", "onramp", "coinv", "budget", "staff", "priv", "dfcrep", "pff"], drop: [],
+    { id: "tnfa", g: "tnfa", n: "Placeholder: a TNFA-style package", ph: true, add: ["egda", "onramp", "coinv", "budget", "staff", "priv", "dfcrep"], drop: [],
       quip: "A placeholder, not a TNFA proposal. TNFA has not reviewed or endorsed any of it." },
     { id: "bagel", g: "fun", n: "Everything bagel", add: "ALL", drop: [], skip: ["merge", "newagency", "bureau", "noclock", "disc"], quip: "Everyone got their topping. Nobody can taste the bagel." },
     { id: "tree", g: "fun", n: "Christmas tree", add: ["earmark", "sector", "safeg", "brand", "buyam", "local", "rct", "bonus", "cofin"], drop: [], quip: "Every office hung an ornament. The branches are starting to bend." },
@@ -342,7 +345,7 @@
     staff: [st("fid", 0.5, "more people to oversee procurement and the fiscal agent"), st("own", 0.5, "more help for partners running programs")],
     impact: [st("eval", 0.5, "more interventions get evaluated")],
     absorb: [st("thr", 0.5, "USADF and USTDA bring early-stage tools")],
-    rescis: [st("clock", 1, "the term holds when the money holds")],
+    rescis: [st("clock", 1, "the term holds when the money holds"), st("stat", 0.5, "unspent balances stop being an offset to fight over")],
     growthp: [st("reg", 1, "more money for corridors and power pools")],
     depsec: [st("stat", 0.5, "a senior champion inside the department")],
     mdbco: [st("err", 0.5, "a second appraisal from the bank")],
@@ -352,7 +355,7 @@
     egda: [st("diag", 0.5, "more analysts and shared data across agencies"), st("dfc", 0.5, "DFC deals start from a shared diagnosis")],
     budget: [st("inc", 1, "a bigger prize, more reason to reform")],
     dfcrep: [st("diag", 0.5, "stalled deals are evidence of what binds")],
-    pff: [st("diag", 1, "pioneers show which constraints bind"), st("dfc", 0.5, "firms that make it become DFC deals")]
+    noyear: [st("tranche", 0.5, "money can wait until conditions are met")]
   };
   // Published sources. A block or preset lists the ones it rests on; blocks tagged Illustrative or My read have none.
   var SOURCES = {
@@ -405,7 +408,7 @@
       carriers: ["fast", "field", "loans", "growthp", "grants"], need: 2, auds: ["partner"] },
     { id: "rival", kind: "demand", job: "match a rival's offer", n: "Match a rival's offer", q: "Another lender offers the partner a bigger, quicker package.",
       carriers: ["fast", "dip", "dfc", "priv", "loans", "mdbco", "txfac"], need: 2, auds: ["power"] },
-    { id: "grad", kind: "demand", job: "keep partners that outgrow grants", n: "Keep a partner that outgrows grants", q: "A strong performer reaches middle income and still wants to work with MCC.",
+    { id: "grad", kind: "demand", job: "keep partnering as countries grow richer", n: "Partner as countries grow richer", q: "A country that did well grows past the income line for grant compacts, and both sides want to keep building the partnership.",
       carriers: ["income", "loans", "third", "coinv"], need: 2, auds: ["partner"] },
     { id: "usgain", kind: "demand", job: "show what the US gets", n: "Show what the US gets", q: "A committee wants to see American firms, jobs or supply chains in the results.",
       carriers: ["priv", "dfc", "usroi", "brand", "bonus", "min", "buyam"], need: 2, auds: ["approp", "gop"] },
