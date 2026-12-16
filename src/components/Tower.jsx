@@ -56,15 +56,37 @@ function path(a, b) {
   return `M${p[0].toFixed(1)},${p[1].toFixed(1)} Q${cx.toFixed(1)},${cy.toFixed(1)} ${q[0].toFixed(1)},${q[1].toFixed(1)}`;
 }
 
-export default function Tower({ D, BY, r, on, focus, sel, test, allLinks, onSelect, onHover }) {
+// quake: the shock now hitting the tower (its test result plus a key per run); stamp: the verdict just after.
+export default function Tower({ D, BY, r, on, focus, sel, test, allLinks, onSelect, onHover, quake, stamp, playing, onPlay }) {
   const stage = useRef(null), refs = useRef({});
   const [box, setBox] = useState({ w: 0, h: 0 });
   const [pos, setPos] = useState({});
+  // When a shock makes the tower give way, every block gets its own path to the floor, then flies back.
+  // When it only strains the tower, the blocks sag and tilt, the strained carriers drop further, then all settle back.
+  const [scatter, setScatter] = useState(null);
+  useLayoutEffect(() => {
+    if (quake && stage.current) {
+      // On narrow screens the panel sits below the tower: bring the tower into view so the shock can be seen.
+      const s = stage.current.getBoundingClientRect();
+      if (s.top < 0 || s.bottom > window.innerHeight) stage.current.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    if (!quake || quake.level === 0 || !stage.current) { setScatter(null); return; }
+    const S = stage.current.getBoundingClientRect(), out = {}, full = quake.level === 2;
+    const weak = new Set(quake.rows.filter(x => x.state !== "holding").map(x => x.id));
+    Object.entries(refs.current).forEach(([id, el]) => {
+      if (!el) return;
+      const b = el.getBoundingClientRect(), floor = Math.max(0, S.bottom - 10 - b.bottom), k = full ? 1 : weak.has(id) ? 0.45 : 0.18;
+      out[id] = { tx: Math.round((Math.random() - 0.5) * 2 * (30 + floor * 0.4) * k), ty: Math.round(floor * (0.9 + Math.random() * 0.1) * k),
+        rot: Math.round((Math.random() - 0.5) * 2 * (20 + Math.min(75, floor * 0.35)) * (full ? 1 : k + 0.12)), dl: Math.round(Math.random() * (full ? 140 : 60)) };
+    });
+    setScatter(out);
+  }, [quake && quake.key]);
   const extras = on.filter(i => !BY[i].on);
   const rows = [];
   for (let row = 1; row <= 4; row++) rows.push(D.BLOCKS.filter(b => b.row === row).map(b => b.id));
   for (let i = 0; i < extras.length; i += 4) rows.push(extras.slice(i, i + 4));
-  const gap = 6, rowH = box.h ? Math.max(28, Math.min(78, (box.h - 20 - (rows.length - 1) * gap) / rows.length)) : 60;
+  // TOP keeps a strip clear above the tower for the shake button.
+  const gap = 6, TOP = onPlay ? 34 : 0, rowH = box.h ? Math.max(28, Math.min(78, (box.h - 20 - TOP - (rows.length - 1) * gap) / rows.length)) : 60;
   const compact = rowH < 46;
 
   useLayoutEffect(() => {
@@ -97,8 +119,12 @@ export default function Tower({ D, BY, r, on, focus, sel, test, allLinks, onSele
     if (rel[id]) cls.push("rel-" + rel[id]);
     if (id === sel) cls.push("sel");
     if (tmap[id]) cls.push(tmap[id] === "holding" ? "held" : "hit");
+    const qrow = quake && quake.level === 0 && quake.rows.find(x => x.id === id);
+    if (qrow) cls.push("q-glow");
+    const sc = quake && quake.level > 0 && scatter && scatter[id];
+    const fly = sc ? { "--tx": sc.tx + "px", "--ty": sc.ty + "px", "--rot": sc.rot + "deg", "--dl": sc.dl + "ms" } : {};
     const common = {
-      ref: n => { refs.current[id] = n; }, className: "", style: { height: rowH },
+      ref: n => { refs.current[id] = n; }, className: "", style: { height: rowH, ...fly },
       onClick: () => onSelect(id), onMouseEnter: () => onHover(id), onMouseLeave: () => onHover(null),
       onFocus: () => onHover(id), onBlur: () => onHover(null)
     };
@@ -113,7 +139,7 @@ export default function Tower({ D, BY, r, on, focus, sel, test, allLinks, onSele
     if (st === "reinforced") cls.push("reinforced");
     if (compact) cls.push("compact");
     return (
-      <button key={id} {...common} className={cls.join(" ")} style={{ height: rowH, "--k": COL[b.cat] || "var(--c3)" }} title={b.n + " (" + st + "). " + b.d} aria-label={b.n + ", " + st + ". Open details."}>
+      <button key={id} {...common} className={cls.join(" ")} style={{ height: rowH, "--k": COL[b.cat] || "var(--c3)", ...fly }} title={b.n + " (" + st + "). " + b.d} aria-label={b.n + ", " + st + ". Open details."}>
         <span className="nm">{b.n}</span>
         {!compact && <small>{b.s}</small>}
         {TAG[st] && <span className="tag">{TAG[st]}</span>}
@@ -122,8 +148,15 @@ export default function Tower({ D, BY, r, on, focus, sel, test, allLinks, onSele
   }
 
   return (
-    <div className="stage" ref={stage} style={{ "--rows": rows.length }}>
-      <div className="tower" style={{ gap }}>
+    <div className={"stage" + (quake ? " quaking" : "")} ref={stage} style={{ "--rows": rows.length }}>
+      {onPlay && <button className="playbtn" onClick={onPlay} aria-pressed={playing}>{playing ? "■ Stop" : "▶ Shake it"}</button>}
+      {(quake || stamp) && (
+        <div className="qcap" key={"cap:" + (quake || stamp).key} aria-live="polite">
+          <b>{(quake || stamp).test.n}</b>
+          {quake ? <span>{quake.test.q}</span> : <span className={"stamp l" + stamp.level}>{stamp.verdict}</span>}
+        </div>
+      )}
+      <div className={"tower" + (quake ? " q" + quake.level : "")} key={quake ? "tw:" + quake.key : "tw"} style={{ gap }}>
         {rows.map((ids, i) => <div key={i} className="lvl" style={{ height: rowH }}>{ids.map(block)}</div>)}
       </div>
       <svg className="links" aria-hidden="true">

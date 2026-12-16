@@ -16,22 +16,38 @@ function Trade({ D, BY, r, k, same }) {
   );
 }
 
-function Tests({ D, all, focusTest, setFocusTest }) {
+// What happened, in a line: which carriers buckled, or that crowding sapped them all.
+function story(x, r) {
+  const weak = x.rows.filter(c => c.state !== "holding").map(c => c.n), crowd = r.dil < 1 ? " The tower is over capacity, so every block does less." : "";
+  const names = weak.length < 2 ? weak.join("") : weak.slice(0, -1).join(", ") + " and " + weak[weak.length - 1];
+  if (x.level === 0) return weak.length ? "It held, though " + names + " wobbled." : "It held. Every block carrying it stayed up.";
+  if (x.level === 1) return (weak.length ? "It shook. " + names + " buckled." : "It shook.") + crowd;
+  return (weak.length ? "It gave way. " + names + " could not carry it." : "It gave way.") + crowd;
+}
+
+// Shocks start sealed: you hit the tower with one to find out whether it holds. They reseal when the build changes.
+function Tests({ D, r, all, focusTest, setFocusTest, revealed, quake, playing, onShake, onPlayAll }) {
   const count = kind => { const xs = all.filter(x => x.test.kind === kind); return xs.filter(x => x.ok).length + " of " + xs.length; };
-  const group = (kind, title, note) => (
+  const shocks = all.filter(x => x.test.kind === "shock"), tried = shocks.filter(x => revealed.has(x.test.id)).length;
+  const group = (kind, title, note, extra) => (
     <div className="tgroup">
       <h3>{title}</h3>
       <p className="note">{note}</p>
+      {extra}
       <ul className="tests">
         {all.filter(x => x.test.kind === kind).map(x => {
-          const open = focusTest === x.test.id;
+          const open = focusTest === x.test.id, shock = kind === "shock", seen = !shock || revealed.has(x.test.id), running = quake === x.test.id;
+          const click = () => open ? setFocusTest(null) : shock ? onShake(x.test.id) : setFocusTest(x.test.id);
           return (
-            <li key={x.test.id} className={open ? "open" : ""}>
-              <button onClick={() => setFocusTest(open ? null : x.test.id)} aria-expanded={open}>
-                <span>{x.test.n}</span><span className={"dot l" + x.level}>{x.verdict}</span>
+            <li key={x.test.id} className={(open ? "open" : "") + (shock && !seen ? " sealed" : "")}>
+              <button onClick={click} aria-expanded={open} title={shock && !seen ? x.test.q + " Click to hit the tower with it." : undefined}>
+                <span>{x.test.n}</span>
+                {seen ? <span className={"dot l" + x.level + (shock ? " pop" : "")}>{x.verdict}</span>
+                  : <span className={"dot mystery" + (running ? " running" : "")}>{running ? "shaking…" : "?"}</span>}
               </button>
               {open && (
                 <div className="tdetail">
+                  {shock && <p className={"story l" + x.level}>{story(x, r)}</p>}
                   <p>{x.test.q}</p>
                   <p className="note">{kind === "demand" ? "Met by any " + x.test.need + " of these, holding:" : "Carried by all of these:"}</p>
                   <ul>{x.rows.map(c => <li key={c.id} className={"c-" + c.state}>{c.n}: {c.state}</li>)}</ul>
@@ -47,7 +63,9 @@ function Tests({ D, all, focusTest, setFocusTest }) {
   );
   return (
     <div>
-      {group("shock", "Shocks: does it stay standing? Holds " + count("shock"), "MCC as built was designed for these.")}
+      {group("shock", "Shocks: does it stay standing?" + (tried === shocks.length ? " Holds " + count("shock") : ""),
+        tried === shocks.length ? "MCC as built was designed for these. Change the build and they reseal." : "Hit the tower with each one to find out. MCC as built was designed for these.",
+        <p className="playrow"><button className="pill play" onClick={onPlayAll} aria-pressed={playing}>{playing ? "■ Stop" : "▶ Play all five"}</button>{tried > 0 && tried < shocks.length && <span className="note"> Tried {tried} of {shocks.length}</span>}</p>)}
       {group("demand", "Demands: can it do the job? Meets " + count("demand"), "Jobs people now ask of MCC. The tower as built was not designed for most of them.")}
     </div>
   );

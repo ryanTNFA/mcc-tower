@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import D from "./model/data.js";
 import * as M from "./model/model.js";
 import Tower from "./components/Tower.jsx";
@@ -47,6 +47,39 @@ export default function App() {
   const all = useMemo(() => M.runAll(D, r), [r]);
   const k = useMemo(() => M.risks(D, r, tol), [r, tol]);
   const v = useMemo(() => M.verdict(D, r), [r]);
+
+  // Shocks are played, not read: each one shakes the tower, then its verdict is stamped and revealed.
+  // How long each kind of shake runs: holds, strained, gives way (the tower falls and rebuilds).
+  const QUAKE_MS = [1000, 1800, 2700];
+  const [revealed, setRevealed] = useState(() => new Set());
+  const [quake, setQuake] = useState(null);
+  const [stamp, setStamp] = useState(null);
+  const [playing, setPlaying] = useState(false);
+  const timers = useRef([]);
+  const stopAll = () => { timers.current.forEach(clearTimeout); timers.current = []; };
+  const later = (f, ms) => { timers.current.push(setTimeout(f, ms)); };
+  const buildKey = on.join(".");
+  useEffect(() => { stopAll(); setRevealed(new Set()); setQuake(null); setStamp(null); setPlaying(false); }, [buildKey]);
+  useEffect(() => stopAll, []);
+  const calm = () => typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Schedule one shock to start at `at` ms; returns when the next one can start.
+  const runShock = (id, at) => {
+    const lvl = all.find(x => x.test.id === id).level, d = calm() ? 0 : QUAKE_MS[lvl], key = id + ":" + at + ":" + Date.now();
+    later(() => { setFocusTest(null); setStamp(null); setQuake({ id, key }); }, at);
+    later(() => { setQuake(null); setRevealed(s => new Set(s).add(id)); setFocusTest(id); setStamp({ id, key }); }, at + d);
+    later(() => setStamp(s => (s && s.key === key ? null : s)), at + d + 1300);
+    return at + d + 1500;
+  };
+  const shake = id => { stopAll(); setPlaying(false); runShock(id, 0); };
+  const playAll = () => {
+    stopAll(); setQuake(null); setStamp(null);
+    if (playing) { setPlaying(false); return; }
+    setPlaying(true);
+    let t = 0;
+    all.filter(x => x.test.kind === "shock").forEach(x => { t = runShock(x.test.id, t); });
+    later(() => setPlaying(false), t);
+  };
+  const withTest = q => q && { ...all.find(x => x.test.id === q.id), key: q.key };
   const same = sameSet(on, DEF);
   const active = D.PRESETS.find(p => sameSet(M.preset(D, p), on));
   // For a proposal, the other proposal it shares the most added blocks with.
@@ -131,6 +164,7 @@ export default function App() {
             {active && active.src.length > 0 && <Sources D={D} ids={active.src} />}
           </div>
           <Tower D={D} BY={BY} r={r} on={on} focus={focus} sel={sel} test={test} allLinks={allLinks}
+            quake={withTest(quake)} stamp={withTest(stamp)} playing={playing} onPlay={playAll}
             onSelect={id => setSel(s => s === id ? null : id)} onHover={setHover} />
           <div className="legend">
             <span><i className="key needs" />rests on</span>
@@ -146,6 +180,7 @@ export default function App() {
 
         <section className="col-right">
           <Panels D={D} BY={BY} r={r} k={k} all={all} same={same} tab={tab} setTab={setTab} focusTest={focusTest} setFocusTest={setFocusTest}
+            revealed={revealed} quake={quake && quake.id} playing={playing} onShake={shake} onPlayAll={playAll}
             tol={tol} setTol={setTol} won={won} />
           {sel && <Detail D={D} BY={BY} r={r} id={sel} last={last} onToggle={toggle} onClose={() => setSel(null)} onEdit={edit} />}
         </section>

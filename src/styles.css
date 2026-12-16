@@ -80,7 +80,7 @@ h3{font-size:13px;margin:12px 0 6px}
 .srcs li{margin:3px 0}
 
 /* ---------- tower ---------- */
-.stage{position:relative;flex:1;min-height:calc(var(--rows,4) * 34px + 20px);overflow:hidden;margin-top:6px}
+.stage{position:relative;flex:1;min-height:calc(var(--rows,4) * 34px + 54px);overflow:hidden;margin-top:6px}
 .tower{position:absolute;left:10px;right:10px;bottom:10px;display:flex;flex-direction:column-reverse;max-width:640px;margin:0 auto}
 .lvl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .blk{border:0;border-radius:5px;padding:6px 7px;color:var(--on);text-align:left;cursor:pointer;font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--k);position:relative;overflow:hidden;
@@ -194,7 +194,7 @@ textarea{width:100%;min-height:64px;font:12px/1.4 ui-monospace,Consolas,monospac
   .col-bench.open{display:block;position:fixed;inset:0;z-index:50;border-radius:0;overflow:auto}
   .col-center{height:auto;margin-bottom:12px}
   /* the tower sets its own height from its row count, so added rows push the page down instead of off the top */
-  .stage{flex:none;min-height:calc(var(--rows,4) * 52px + 20px)}
+  .stage{flex:none;min-height:calc(var(--rows,4) * 52px + 54px)}
   .col-right{position:static}
   .panels{height:auto;max-height:none}
   .tabbody{overflow:visible}
@@ -210,3 +210,40 @@ textarea{width:100%;min-height:64px;font:12px/1.4 ui-monospace,Consolas,monospac
   .dials{grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){.blk{transition:none}}
+/* Shocks you play: the tower shakes, wobbles or falls and rebuilds, then a verdict is stamped. */
+.stage.quaking .links{opacity:0;transition:opacity .15s}
+.playbtn{position:absolute;top:6px;left:8px;z-index:6;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:99px;padding:4px 11px;font-size:12.5px;font-weight:600;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.playbtn:hover,.playbtn:focus-visible{border-color:var(--fg)}
+.qcap{position:absolute;top:40px;left:50%;z-index:5;width:max-content;max-width:92%;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:7px 14px;font-size:12.5px;pointer-events:none;animation:capin .25s ease both}
+.qcap b{display:block;font-size:14px}
+.qcap span{display:block;color:var(--mut);margin-top:2px}
+.qcap .stamp{display:inline-block;margin-top:5px;color:var(--on);font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:4px;padding:2px 9px;animation:stamp .4s cubic-bezier(.2,1.6,.4,1) both}
+.qcap .stamp.l0{background:var(--ok)}.qcap .stamp.l1{background:var(--c3)}.qcap .stamp.l2{background:var(--warn)}
+@keyframes capin{from{opacity:0;transform:translate(-50%,-6px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes stamp{0%{transform:scale(1.9) rotate(-10deg);opacity:0}100%{transform:scale(1) rotate(-3deg);opacity:1}}
+.tower.q0{animation:shake0 .45s ease-in-out 2}
+.tower.q1{animation:shake1 .4s ease-in-out 3}
+.tower.q2{animation:shake1 .3s ease-in-out 1}
+@keyframes shake0{0%,100%{transform:none}25%{transform:translateX(-2px) rotate(-.3deg)}75%{transform:translateX(2px) rotate(.3deg)}}
+@keyframes shake1{0%,100%{transform:none}20%{transform:translateX(-6px) rotate(-1deg)}40%{transform:translateX(5px) rotate(.8deg)}60%{transform:translateX(-4px) rotate(-.6deg)}80%{transform:translateX(3px) rotate(.4deg)}}
+.blk.q-glow{animation:glow .5s ease 2}
+.blk.q-wob{animation:wob .4s ease-in-out 3}
+.blk.q-wob2{animation:wob2 .28s ease-in-out 5}
+@keyframes glow{50%{box-shadow:0 0 0 3px var(--ok),0 0 14px var(--ok)}}
+@keyframes wob{0%,100%{transform:none}50%{transform:rotate(1.5deg)}}
+@keyframes wob2{0%,100%{transform:none}25%{transform:rotate(-3.5deg) translateY(1px)}75%{transform:rotate(3.5deg) translateY(3px)}}
+.tower.q2 .blk{animation:fall 2.55s var(--dl,0ms) both}
+@keyframes fall{0%{transform:none}12%{transform:translateX(calc(var(--tx,0px) * .06)) rotate(calc(var(--rot,0deg) * .08));animation-timing-function:cubic-bezier(.55,0,1,.45)}46%{transform:translate(var(--tx,0px),var(--ty,0px)) rotate(var(--rot,0deg))}72%{transform:translate(var(--tx,0px),var(--ty,0px)) rotate(var(--rot,0deg));animation-timing-function:cubic-bezier(.3,.1,.2,1)}100%{transform:none}}
+.tests li.sealed>button{background:repeating-linear-gradient(135deg,transparent 0 9px,rgba(127,127,127,.06) 9px 12px)}
+.dot.mystery{background:var(--fg);color:var(--bg);min-width:26px;text-align:center;font-weight:700;animation:hum 2.4s ease-in-out infinite}
+.dot.mystery.running{background:var(--c3);color:var(--on);animation:none}
+@keyframes hum{0%,100%{transform:none}50%{transform:scale(1.08)}}
+.dot.pop{animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.4);opacity:0}100%{transform:none;opacity:1}}
+.playrow{margin:2px 0 6px;display:flex;align-items:center;gap:8px}
+.pill.play{font-weight:700}
+.story{font-weight:600;margin:0 0 6px}
+.story.l0{color:var(--ok)}.story.l1{color:var(--c3)}.story.l2{color:var(--warn)}
+@media (prefers-reduced-motion:reduce){.tower.q0,.tower.q1,.tower.q2,.tower.q2 .blk,.blk.q-glow,.blk.q-wob,.blk.q-wob2,.dot.mystery,.dot.pop,.qcap,.qcap .stamp{animation:none}}
+.tower.q1 .blk{animation:fall 1.75s var(--dl,0ms) both}
+@media (prefers-reduced-motion:reduce){.tower.q1 .blk{animation:none}}
